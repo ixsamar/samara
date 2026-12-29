@@ -22,17 +22,17 @@ export function Projects({ onSelectProject }: ProjectsProps) {
 
   return (
     <section id="work" className="py-6 sm:py-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-        <div>
-          <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
+      <div className="flex flex-row items-center justify-between gap-2 sm:items-end sm:gap-4 mb-5">
+        <div className="min-w-0">
+          <h2 data-perch className="arpit-section-title inline-block whitespace-nowrap text-[var(--ink)]">
             Projects
           </h2>
-          <p className="mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-xl">
+          <p className="hidden sm:block mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-xl">
             Production government and retail banking apps delivered across iOS, Android, and web.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1 self-start sm:self-auto">
+        <div className="inline-flex items-center gap-0.5 sm:gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 sm:p-1 shrink-0 sm:self-auto">
           {FILTERS.map((item) => {
             const active = filter === item;
             return (
@@ -40,7 +40,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                 key={item}
                 type="button"
                 onClick={() => setFilter(item)}
-                className={`relative px-3.5 py-1.5 text-[0.82rem] font-medium rounded-full transition-colors cursor-pointer min-h-[34px] ${
+                className={`relative px-2 sm:px-3.5 py-1 sm:py-1.5 text-[0.7rem] sm:text-[0.82rem] font-medium rounded-full transition-colors cursor-pointer min-h-[28px] sm:min-h-[34px] whitespace-nowrap ${
                   active ? 'text-[var(--bg)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -51,10 +51,10 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />
                 )}
-                <span className="relative z-10 inline-flex items-center gap-1.5">
+                <span className="relative z-10 inline-flex items-center gap-1 sm:gap-1.5">
                   {item}
                   <span
-                    className={`font-mono text-[0.68rem] ${
+                    className={`font-mono text-[0.6rem] sm:text-[0.68rem] ${
                       active ? 'opacity-80' : 'text-[var(--ink-muted)]'
                     }`}
                   >

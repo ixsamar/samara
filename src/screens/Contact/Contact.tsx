@@ -211,7 +211,7 @@ export function Contact({ onOpenResume }: ContactProps) {
         <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
           Contact Me
         </h2>
-        <p className="mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
+        <p className="hidden sm:block mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
           Reach out with opportunities, ideas, or engineering discussions.
         </p>
       </div>

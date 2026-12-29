@@ -822,7 +822,7 @@ export function FlyingBirds() {
 
   return (
     <div
-      className="pointer-events-none absolute top-0 left-0 right-0 z-[35]"
+      className="hidden sm:block pointer-events-none absolute top-0 left-0 right-0 z-[35]"
       style={{ height: 0, overflow: 'visible' }}
     >
       {BIRD_SPECS.map((spec, idx) => {

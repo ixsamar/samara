@@ -154,13 +154,13 @@ export function Experience() {
         <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
           Experience
         </h2>
-        <p className="mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
+        <p className="hidden sm:block mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
           4+ years of cross-platform mobile &amp; web engineering delivering production apps.
         </p>
       </div>
 
       {/* Work Experience — Rounded dotted border container with center dotted divider */}
-      <div className="relative overflow-hidden rounded-2xl border border-dotted border-zinc-400/65 dark:border-zinc-500/65 mb-1">
+      <div className="relative overflow-hidden sm:rounded-2xl border-0 sm:border sm:border-dotted sm:border-zinc-400/65 dark:sm:border-zinc-500/65 mb-1">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {EXPERIENCE.map((exp, idx) => {
             const accent = idx === 0 ? '#f26b1d' : '#2b6ef2';
@@ -172,7 +172,7 @@ export function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className={`relative p-6 sm:p-8 flex flex-col ${
+                className={`relative px-0 py-5 sm:p-8 flex flex-col ${
                   idx < EXPERIENCE.length - 1
                     ? 'border-b [border-bottom-style:dotted] border-b-zinc-400/60 dark:border-b-zinc-500/60 lg:border-b-0 lg:border-r lg:[border-right-style:dotted] lg:border-r-zinc-400/60 dark:lg:border-r-zinc-500/60'
                     : ''
@@ -270,7 +270,7 @@ export function Experience() {
           <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
             Education &amp; Certifications
           </h2>
-          <p className="mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
+          <p className="hidden sm:block mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
             Academic foundation in engineering and verified AI &amp; LLM credentials.
           </p>
         </div>
@@ -450,7 +450,7 @@ export function Experience() {
           <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
             Technical Skills
           </h2>
-          <p className="mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
+          <p className="hidden sm:block mt-1.5 arpit-body text-[var(--ink-secondary)] max-w-2xl">
             Core languages, frameworks, APIs, integrations, and release tools I ship with.
           </p>
         </div>
