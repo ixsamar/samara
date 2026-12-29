@@ -49,4 +49,4 @@ Without a key, the form gracefully opens the visitor's email client with the mes
 - **Vercel (Recommended):** Push to GitHub → import repo at https://vercel.com → Vite preset auto-detected (`npm run build`, output `dist`) → Deploy.
 - **Netlify:** Connect Git repo or drag-and-drop `dist/` at https://netlify.com.
 - **Cloudflare Pages:** Connect Git repo at https://pages.cloudflare.com (Vite preset, output `dist`).
-- **GitHub Pages:** Set `base: '/<repo-name>/'` in `vite.config.ts` and deploy `dist/` via GitHub Actions.
+- **GitHub Pages (Auto-deploy on every push to `main`):** Live URL `https://ixsamar.github.io/samara/` via `.github/workflows/deploy.yml` (set **Settings → Pages → Source: GitHub Actions**).
