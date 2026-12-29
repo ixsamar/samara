@@ -71,7 +71,7 @@ export function OffTheClock() {
               </div>
 
               {/* Frosted Glass Front Flap */}
-              <div className="folder-glass absolute z-20 inset-x-0 bottom-0 top-[21%] rounded-2xl border border-white/75 dark:border-white/15 shadow-[0_10px_24px_rgba(0,0,0,0.06)] flex items-center justify-center transition-transform duration-300 origin-bottom group-hover:[transform:perspective(600px)_rotateX(-8deg)]">
+              <div className="folder-glass backdrop-blur-md absolute z-20 inset-x-0 bottom-0 top-[21%] rounded-2xl border border-white/75 dark:border-white/15 shadow-[0_10px_24px_rgba(0,0,0,0.06)] flex items-center justify-center transition-transform duration-300 origin-bottom group-hover:[transform:perspective(600px)_rotateX(-8deg)]">
                 <FolderIcon type={folder.icon} />
               </div>
             </div>
