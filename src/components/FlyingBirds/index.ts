@@ -1,0 +1,1 @@
+export { FlyingBirds } from './FlyingBirds';
