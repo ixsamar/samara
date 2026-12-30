@@ -540,7 +540,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
               className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl object-cover border border-[var(--border)] shadow-sm shrink-0"
             />
             <div className="min-w-0">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#d14358] dark:text-[#e06c75]">
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-sky-600 dark:text-sky-400">
                 {project.category} · {project.organization} · {project.period}
               </p>
               <h1 className="arpit-section-title text-[var(--ink)] mt-0.5 truncate">

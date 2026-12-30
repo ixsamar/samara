@@ -21,8 +21,8 @@ export function Projects({ onSelectProject }: ProjectsProps) {
     f === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.types.includes(f)).length;
 
   return (
-    <section id="work" className="py-6 sm:py-8">
-      <div className="flex flex-row items-center justify-between gap-2 sm:items-end sm:gap-4 mb-5">
+    <section id="work" className="py-2.5 sm:py-8">
+      <div className="flex flex-row items-center justify-between gap-2 sm:items-end sm:gap-4 mb-2.5 sm:mb-5">
         <div className="min-w-0">
           <h2 data-perch className="arpit-section-title inline-block whitespace-nowrap text-[var(--ink)]">
             Projects
@@ -32,7 +32,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-0.5 sm:gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 sm:p-1 shrink-0 sm:self-auto">
+        <div className="inline-flex items-center gap-0.5 sm:gap-1 rounded-[9px] sm:rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 sm:p-1 shrink-0 sm:self-auto">
           {FILTERS.map((item) => {
             const active = filter === item;
             return (
@@ -40,21 +40,21 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                 key={item}
                 type="button"
                 onClick={() => setFilter(item)}
-                className={`relative px-2 sm:px-3.5 py-1 sm:py-1.5 text-[0.7rem] sm:text-[0.82rem] font-medium rounded-full transition-colors cursor-pointer min-h-[28px] sm:min-h-[34px] whitespace-nowrap ${
+                className={`relative px-2 sm:px-3.5 py-1 sm:py-1.5 text-[0.63rem] sm:text-[0.82rem] font-medium rounded-[7px] sm:rounded-full transition-colors cursor-pointer min-h-[26px] sm:min-h-[34px] whitespace-nowrap ${
                   active ? 'text-[var(--bg)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="project-filter-pill"
-                    className="absolute inset-0 rounded-full bg-[var(--ink)]"
+                    className="absolute inset-0 rounded-[7px] sm:rounded-full bg-[var(--ink)]"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1 sm:gap-1.5">
                   {item}
                   <span
-                    className={`font-mono text-[0.6rem] sm:text-[0.68rem] ${
+                    className={`font-mono text-[0.55rem] sm:text-[0.68rem] ${
                       active ? 'opacity-80' : 'text-[var(--ink-muted)]'
                     }`}
                   >
@@ -105,7 +105,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                   <h3 className="text-[0.86rem] sm:text-[1.08rem] font-semibold tracking-tight text-[var(--ink)] leading-snug min-w-0">
                     {project.shortTitle}
                   </h3>
-                  <span className="shrink-0 font-mono text-[0.62rem] sm:text-[0.7rem] font-semibold text-[#d14358] dark:text-[#e06c75]">
+                  <span className="shrink-0 font-mono text-[0.62rem] sm:text-[0.7rem] font-semibold text-sky-600 dark:text-sky-400">
                     {project.period.split('–')[1]?.trim() || project.period}
                   </span>
                 </div>

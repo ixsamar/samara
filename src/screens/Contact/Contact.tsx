@@ -206,8 +206,8 @@ export function Contact({ onOpenResume }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-6 sm:py-8">
-      <div className="mb-5">
+    <section id="contact" className="py-2.5 sm:py-8">
+      <div className="mb-2 sm:mb-5">
         <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
           Contact Me
         </h2>
@@ -216,26 +216,39 @@ export function Contact({ onOpenResume }: ContactProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-stretch">
         {/* Left Column: Wider intro + contact details + taller Send a Message card */}
         <div className="lg:col-span-8 flex flex-col gap-5">
           <div className="space-y-4">
-            <p className="font-mono text-[13px] sm:text-[13.5px] leading-[1.7] text-[var(--ink)]/90">
-              Don&apos;t hesitate to reach out with any questions, opportunities, or ideas.
-              I&apos;m here to listen, share insights, and build great mobile &amp; web products.
+            <p className="font-mono text-[12px] sm:text-[13.5px] leading-[1.55] sm:leading-[1.7] text-[var(--ink)]/90">
+              <span className="sm:hidden">
+                Open to opportunities, ideas &amp; mobile/web projects.
+              </span>
+              <span className="hidden sm:inline">
+                Don&apos;t hesitate to reach out with any questions, opportunities, or ideas.
+                I&apos;m here to listen, share insights, and build great mobile &amp; web products.
+              </span>
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] sm:text-[13px] font-mono">
-              <div className="flex items-center gap-2 text-[var(--ink-secondary)]">
-                <Mail className="w-3.5 h-3.5 shrink-0 text-[var(--ink)]" />
-                <a href={`mailto:${PROFILE.email}`} className="hover:underline break-all">
-                  {PROFILE.email}
-                </a>
+            {/* Mobile: grouped surface card matching the Resume bar below; Desktop: inline horizontal row */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0 sm:gap-x-6 sm:gap-y-2 rounded-[16px] sm:rounded-none border sm:border-0 border-[var(--border)] bg-[var(--surface)] sm:bg-transparent divide-y sm:divide-y-0 divide-[var(--border)] overflow-hidden sm:overflow-visible text-[12px] sm:text-[13px] font-mono">
+              <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-2 px-3.5 py-2.5 sm:p-0 text-[var(--ink-secondary)]">
+                <div className="flex items-center gap-2.5 sm:gap-2 min-w-0">
+                  <span className="inline-flex h-7 w-7 sm:h-auto sm:w-auto shrink-0 items-center justify-center rounded-lg sm:rounded-none bg-[var(--surface-muted)] sm:bg-transparent text-[var(--ink)]">
+                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                  </span>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="hover:underline truncate sm:break-all text-[var(--ink)] sm:text-[var(--ink-secondary)]"
+                  >
+                    {PROFILE.email}
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={copyEmail}
                   aria-label="Copy email address"
-                  className="ml-0.5 inline-flex items-center justify-center p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                  className="shrink-0 sm:ml-0.5 inline-flex h-7 w-7 sm:h-auto sm:w-auto items-center justify-center rounded-full sm:rounded border sm:border-0 border-[var(--border)] sm:p-1 hover:bg-black/5 dark:hover:bg-white/10 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                 >
                   {copiedEmail ? (
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -244,16 +257,23 @@ export function Contact({ onOpenResume }: ContactProps) {
                   )}
                 </button>
               </div>
-              <div className="flex items-center gap-2 text-[var(--ink-secondary)]">
-                <Phone className="w-3.5 h-3.5 shrink-0 text-[var(--ink)]" />
-                <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="hover:underline">
-                  {PROFILE.phone}
-                </a>
+              <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-2 px-3.5 py-2.5 sm:p-0 text-[var(--ink-secondary)]">
+                <div className="flex items-center gap-2.5 sm:gap-2 min-w-0">
+                  <span className="inline-flex h-7 w-7 sm:h-auto sm:w-auto shrink-0 items-center justify-center rounded-lg sm:rounded-none bg-[var(--surface-muted)] sm:bg-transparent text-[var(--ink)]">
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
+                  </span>
+                  <a
+                    href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                    className="hover:underline whitespace-nowrap text-[var(--ink)] sm:text-[var(--ink-secondary)]"
+                  >
+                    {PROFILE.phone}
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={copyPhone}
                   aria-label="Copy phone number"
-                  className="ml-0.5 inline-flex items-center justify-center p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                  className="shrink-0 sm:ml-0.5 inline-flex h-7 w-7 sm:h-auto sm:w-auto items-center justify-center rounded-full sm:rounded border sm:border-0 border-[var(--border)] sm:p-1 hover:bg-black/5 dark:hover:bg-white/10 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                 >
                   {copiedPhone ? (
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -268,7 +288,7 @@ export function Contact({ onOpenResume }: ContactProps) {
           <form
             data-no-bird
             onSubmit={handleSubmit}
-            className="flex-1 flex flex-col rounded-[24px] bg-[var(--surface)] dark:bg-zinc-900/90 border border-[var(--border)]/70 p-6 sm:p-7 shadow-[0_2px_16px_rgba(0,0,0,0.03)]"
+            className="hidden sm:flex flex-1 flex-col rounded-[24px] bg-[var(--surface)] dark:bg-zinc-900/90 border border-[var(--border)]/70 p-6 sm:p-7 shadow-[0_2px_16px_rgba(0,0,0,0.03)]"
             noValidate
           >
               {/* Invisible honeypot spam trap */}
@@ -414,10 +434,10 @@ export function Contact({ onOpenResume }: ContactProps) {
         {/* Right Column: Live Embedded PDF Resume Preview in compact A4 portrait proportion */}
         <div
           data-no-bird
-          className="lg:col-span-4 flex flex-col rounded-[18px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_28px_rgba(0,0,0,0.06)] overflow-hidden w-full max-w-[310px] mx-auto lg:ml-auto lg:mr-0 self-start"
+          className="lg:col-span-4 flex flex-col rounded-[16px] sm:rounded-[18px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_28px_rgba(0,0,0,0.06)] overflow-hidden w-full max-w-none sm:max-w-[310px] mx-auto lg:ml-auto lg:mr-0 self-start"
         >
           {/* Compact Top Toolbar — Icon-only actions: Share, Full screen, Download */}
-          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--surface)] shrink-0">
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 sm:border-b border-[var(--border)] bg-[var(--surface)] shrink-0">
             <div className="flex items-center gap-1.5 min-w-0">
               <FileText className="w-3.5 h-3.5 shrink-0 text-rose-500" />
               <span className="text-[0.8rem] font-semibold text-[var(--ink)] truncate">
@@ -464,8 +484,8 @@ export function Contact({ onOpenResume }: ContactProps) {
             </div>
           </div>
 
-          {/* Embedded PDF Viewer locked to exact A4 aspect ratio (210 × 297) */}
-          <div className="w-full aspect-[210/297] bg-white">
+          {/* Embedded PDF Viewer locked to exact A4 aspect ratio (desktop/tablet only; mobile keeps compact action bar above) */}
+          <div className="hidden sm:block w-full aspect-[210/297] bg-white">
             <iframe
               src={`${RESUME_PDF_URL}#view=Fit&toolbar=0&navpanes=0`}
               title={`${PROFILE.name} Resume Preview`}

@@ -52,11 +52,11 @@ export function SkillsFooter() {
               © 2027 {PROFILE.name}.
             </p>
             <p className="text-[0.62rem] sm:text-[0.76rem] leading-relaxed sm:leading-normal text-[var(--ink-muted)]/75 mt-0.5 font-mono">
-              {PROFILE.location} · {PROFILE.role}
+              {PROFILE.location.replace(/,\s*India$/i, '')} · {PROFILE.role}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap-reverse sm:flex-wrap items-center justify-center lg:justify-end gap-1.5 sm:gap-2">
             {FOOTER_LINKS.map(({ label, href, icon: Icon, external }) => (
               <a
                 key={label}

@@ -108,8 +108,8 @@ function SkillsSpotlight() {
         onMouseLeave={() => setHoveredIdx((cur) => (cur === globalIdx ? null : cur))}
         className={`relative inline-flex items-center overflow-hidden whitespace-nowrap cursor-default border transition-all duration-150 ${
           isTop
-            ? 'rounded-lg px-3 py-1.5 font-sans text-[0.78rem] sm:text-[0.8rem] font-semibold tracking-[-0.005em]'
-            : 'rounded-md px-2.5 py-1 font-mono text-[0.68rem] sm:text-[0.7rem] font-semibold'
+            ? 'rounded-[7px] sm:rounded-lg px-2.5 sm:px-3 py-1 sm:py-1.5 font-sans text-[0.68rem] sm:text-[0.8rem] font-semibold tracking-[-0.005em]'
+            : 'rounded-[5px] sm:rounded-md px-2 sm:px-2.5 py-[3px] sm:py-1 font-mono text-[0.6rem] sm:text-[0.7rem] font-semibold'
         } ${
           isHovered
             ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)] -translate-y-0.5 shadow-sm'
@@ -123,7 +123,7 @@ function SkillsSpotlight() {
           <span
             aria-hidden="true"
             style={{ animationDelay: delay }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] skill-flow-bar"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] sm:h-[2.5px] skill-flow-bar"
           />
         )}
       </motion.span>
@@ -131,14 +131,14 @@ function SkillsSpotlight() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-3 sm:space-y-4">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {TOP_SKILLS.map((skill, idx) => renderPill(skill.label, idx, true))}
       </div>
 
       <div className="border-t border-dashed border-[var(--border)]" />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {OTHER_SKILLS.map((label, idx) => renderPill(label, TOP_SKILLS.length + idx, false))}
       </div>
     </div>
@@ -148,9 +148,9 @@ function SkillsSpotlight() {
 export function Experience() {
   return (
     <>
-      <section id="experience" className="pt-6 sm:pt-8">
+      <section id="experience" className="pt-2.5 sm:pt-8">
       {/* Work Experience Header */}
-      <div className="mb-5">
+      <div className="mb-1.5 sm:mb-5">
         <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
           Experience
         </h2>
@@ -164,7 +164,7 @@ export function Experience() {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {EXPERIENCE.map((exp, idx) => {
             const accent = idx === 0 ? '#f26b1d' : '#2b6ef2';
-            const duration = idx === 0 ? '3 yrs' : '1.5 yrs';
+            const duration = idx === 0 ? '3.1 yrs' : '1.5 yrs';
             return (
               <motion.article
                 key={exp.id}
@@ -172,22 +172,22 @@ export function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className={`relative px-0 py-5 sm:p-8 flex flex-col ${
+                className={`relative px-0 py-4 sm:p-8 flex flex-col ${
                   idx < EXPERIENCE.length - 1
                     ? 'border-b [border-bottom-style:dotted] border-b-zinc-400/60 dark:border-b-zinc-500/60 lg:border-b-0 lg:border-r lg:[border-right-style:dotted] lg:border-r-zinc-400/60 dark:lg:border-r-zinc-500/60'
                     : ''
                 }`}
               >
 
-                {/* Company Logo + Title (bold) / Linked Company Name + Right-aligned Date & Location */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+                {/* Company Logo + Title / Company / Date & Location (Mobile: clean 3-line editorial grid; Desktop unchanged) */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 mb-3 sm:mb-5">
                   <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
                     <a
                       href={exp.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
                       title={`View ${exp.company} on LinkedIn`}
-                      className="inline-flex h-11 w-11 sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-xs hover:scale-105 hover:shadow-sm transition-all overflow-hidden"
+                      className="inline-flex h-11 w-11 sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-xs hover:scale-105 hover:shadow-sm transition-all overflow-hidden mt-0.5 sm:mt-0"
                     >
                       <img
                         src={exp.logo}
@@ -195,29 +195,53 @@ export function Experience() {
                         className="h-full w-full object-contain"
                       />
                     </a>
-                    <div className="min-w-0">
-                      <h3 className="text-[0.98rem] sm:text-[1.28rem] font-semibold sm:font-bold tracking-tight leading-snug sm:leading-tight text-[var(--ink)]">
-                        {exp.role}
-                      </h3>
-                      <p className="mt-0.5">
-                        <a
-                          href={exp.linkedinUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`group inline-flex items-center gap-1 font-[family-name:var(--font-serif-brand)] italic font-medium text-[0.83rem] sm:text-[1.02rem] transition-opacity hover:opacity-100 ${
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-[0.95rem] sm:text-[1.28rem] font-semibold sm:font-bold tracking-tight leading-snug sm:leading-tight text-[var(--ink)] truncate">
+                          {exp.role}
+                        </h3>
+                        <span
+                          className={`sm:hidden shrink-0 font-mono text-[0.6rem] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-muted)] whitespace-nowrap ${
                             idx === 0
                               ? 'text-orange-600/85 dark:text-orange-400/90'
                               : 'text-blue-600/85 dark:text-blue-400/90'
                           }`}
                         >
-                          <span>{exp.company}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                          {duration}
+                        </span>
+                      </div>
+                      <p>
+                        <a
+                          href={exp.linkedinUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`group inline-flex items-center gap-1 font-[family-name:var(--font-serif-brand)] italic font-medium text-[0.82rem] sm:text-[1.02rem] leading-snug transition-opacity hover:opacity-100 ${
+                            idx === 0
+                              ? 'text-orange-600/85 dark:text-orange-400/90'
+                              : 'text-blue-600/85 dark:text-blue-400/90'
+                          }`}
+                        >
+                          <span className="truncate">{exp.company}</span>
+                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </a>
                       </p>
+                      {/* Mobile-only clean meta line aligned under company name */}
+                      <div className="flex sm:hidden flex-wrap items-center gap-x-2 gap-y-0.5 pt-0.5 font-mono text-[0.63rem] text-[var(--ink-muted)]">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <Calendar className="w-2.5 h-2.5 shrink-0" />
+                          {exp.period}
+                        </span>
+                        <span aria-hidden="true" className="opacity-45">·</span>
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <MapPin className="w-2.5 h-2.5 shrink-0" />
+                          {exp.location}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:items-end gap-1.5 shrink-0 self-start pl-[56px] sm:pl-0">
+                  {/* Desktop/tablet right column — unchanged */}
+                  <div className="hidden sm:flex sm:flex-col sm:items-end gap-1.5 shrink-0 self-start">
                     <span
                       className={`font-mono text-[0.68rem] font-semibold bg-[var(--surface-muted)] px-2.5 py-1 rounded-full ${
                         idx === 0
@@ -227,7 +251,7 @@ export function Experience() {
                     >
                       {exp.period}
                     </span>
-                    <p className="inline-flex items-center gap-1 font-mono text-[0.7rem] text-[var(--ink-muted)] sm:pr-1">
+                    <p className="inline-flex items-center gap-1 font-mono text-[0.7rem] text-[var(--ink-muted)] pr-1">
                       <MapPin className="w-3 h-3" />
                       <span>{exp.location}</span>
                       <span>·</span>
@@ -237,22 +261,22 @@ export function Experience() {
                 </div>
 
                 {/* Monospace <h3> wrapper with 4 clean task & responsibility points */}
-                <div className="font-mono text-[0.79rem] leading-[1.68] text-[var(--ink-secondary)] flex-1 flex flex-col">
-                  <span className="text-[var(--ink-muted)] text-[0.72rem] select-none">
+                <div className="font-mono text-[0.71rem] sm:text-[0.79rem] leading-[1.58] sm:leading-[1.68] text-[var(--ink-secondary)] flex-1 flex flex-col">
+                  <span className="text-[var(--ink-muted)] text-[0.62rem] sm:text-[0.72rem] select-none">
                     &lt;h3&gt;
                   </span>
-                  <ul className="my-2 pl-4 border-l border-[var(--ink)]/18 dark:border-white/20 space-y-2.5 flex-1">
+                  <ul className="my-1.5 sm:my-2 pl-3 sm:pl-4 border-l border-[var(--ink)]/18 dark:border-white/20 space-y-1.5 sm:space-y-2.5 flex-1">
                     {exp.bullets.map((bullet, i) => (
                       <li key={i} className="flex items-start gap-2 text-[var(--ink)]/90">
                         <span
-                          className="mt-[0.55em] h-1.5 w-1.5 rounded-full shrink-0 opacity-65"
+                          className="mt-[0.6em] sm:mt-[0.55em] h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full shrink-0 opacity-65"
                           style={{ backgroundColor: accent }}
                         />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                  <span className="text-[var(--ink-muted)] text-[0.72rem] select-none">
+                  <span className="text-[var(--ink-muted)] text-[0.62rem] sm:text-[0.72rem] select-none">
                     &lt;/h3&gt;
                   </span>
                 </div>
@@ -265,8 +289,8 @@ export function Experience() {
       </section>
 
       {/* Education & Certifications Section — Flat, Box-Free, Space-Saving 50/50 Layout */}
-      <section id="education" className="pt-6 sm:pt-8">
-        <div className="mb-5">
+      <section id="education" className="pt-2.5 sm:pt-8">
+        <div className="mb-2 sm:mb-5">
           <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
             Education &amp; Certifications
           </h2>
@@ -275,7 +299,7 @@ export function Experience() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-start">
           {/* Left Column: Education (50% — zero outer box, zero blue dots, keeps crisp emblems) */}
           <div className="flex flex-col">
             <div className="flex items-center justify-between gap-3 mb-4">
@@ -456,8 +480,8 @@ export function Experience() {
       </section>
 
       {/* Technical Skills Section — Single Unified Pill Showcase (moved from Experience) */}
-      <section id="skills" className="pt-6 sm:pt-8 pb-6 sm:pb-8">
-        <div className="mb-5">
+      <section id="skills" className="pt-2.5 sm:pt-8 pb-2.5 sm:pb-8">
+        <div className="mb-2 sm:mb-5">
           <h2 data-perch className="arpit-section-title inline-block text-[var(--ink)]">
             Technical Skills
           </h2>

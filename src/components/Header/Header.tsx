@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Briefcase,
+  Building2,
+  Cpu,
   FileText,
+  FolderOpen,
   Github,
+  GraduationCap,
+  Home as HomeIcon,
   Linkedin,
   Mail,
   Menu,
+  MessageCircle,
   Moon,
   Sun,
   Volume2,
@@ -182,94 +189,140 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
         </div>
       </header>
 
-      {/* Mobile Slide-down Drawer */}
+      {/* Mobile Floating Compact Menu Sheet */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.18 }}
-            className="lg:hidden fixed inset-x-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/98 backdrop-blur-xl px-5 py-5 shadow-xl"
-            style={{ top: 'calc(4rem + var(--safe-top))' }}
-          >
-            <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.id);
-                    }}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.95rem] min-h-[40px] transition-colors ${
-                      isActive
-                        ? `bg-[var(--surface-muted)] font-semibold ${item.activeColor}`
-                        : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)]'
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <span
-                        className={`w-2 h-2 rounded-full ${
-                          isActive ? item.underlineColor : 'bg-transparent border border-[var(--border)]'
-                        }`}
-                      />
-                      {item.label}
-                    </span>
-                    {item.id === 'contact' && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Open
-                      </span>
-                    )}
-                  </a>
-                );
-              })}
-            </nav>
+          <>
+            {/* Tap-outside dimmed backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => setMobileOpen(false)}
+              className="lg:hidden fixed inset-0 z-30 bg-black/45 backdrop-blur-[2px]"
+              style={{ top: 'calc(4rem + var(--safe-top))' }}
+              aria-hidden="true"
+            />
 
-            <div className="mt-4 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenResume();
-                }}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-4 py-2.5 text-sm font-medium min-h-[44px]"
-              >
-                <FileText className="w-4 h-4" />
-                View Resume
-              </button>
-              <div className="flex items-center gap-2">
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)]"
-                  aria-label="LinkedIn"
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden fixed inset-x-3 z-30 rounded-[18px] border border-[var(--border)] bg-[var(--surface)]/98 backdrop-blur-xl p-3.5 shadow-[0_18px_48px_rgba(0,0,0,0.35)]"
+              style={{ top: 'calc(4.5rem + var(--safe-top))' }}
+            >
+              <nav className="grid grid-cols-2 gap-1.5" aria-label="Mobile navigation">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  const isContact = item.id === 'contact';
+                  const Icon =
+                    item.id === 'hero'
+                      ? HomeIcon
+                      : item.id === 'work'
+                      ? Briefcase
+                      : item.id === 'experience'
+                      ? Building2
+                      : item.id === 'education'
+                      ? GraduationCap
+                      : item.id === 'skills'
+                      ? Cpu
+                      : item.id === 'off-the-clock'
+                      ? FolderOpen
+                      : Mail;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.id);
+                      }}
+                      className={`flex items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-[0.82rem] min-h-[40px] border transition-all active:scale-[0.98] ${
+                        isContact ? 'col-span-2' : ''
+                      } ${
+                        isActive
+                          ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)] font-semibold shadow-2xs'
+                          : 'bg-[var(--bg)]/65 text-[var(--ink-secondary)] border-[var(--border)]/70 hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 min-w-0">
+                        <Icon
+                          className={`w-3.5 h-3.5 shrink-0 stroke-[1.85] ${
+                            isActive ? 'opacity-95' : 'text-[var(--ink-muted)]'
+                          }`}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {isContact && (
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[0.58rem] font-medium shrink-0 ${
+                            isActive
+                              ? 'bg-emerald-500/20 text-emerald-300 dark:text-emerald-700'
+                              : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                          }`}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          Open
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <div className="mt-3 pt-3 border-t border-dashed border-[var(--border)] flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenResume();
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] px-3 py-2 text-[0.78rem] font-semibold min-h-[38px] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)]"
-                  aria-label="GitHub"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)]"
-                  aria-label="Email"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>View Resume</span>
+                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--bg)]/65 text-[#0a66c2] dark:text-[#60a5fa] active:bg-[var(--surface-muted)]"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="w-4 h-4 stroke-[1.8]" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--bg)]/65 text-emerald-600 dark:text-emerald-400 active:bg-[var(--surface-muted)]"
+                    aria-label="WhatsApp"
+                  >
+                    <MessageCircle className="w-4 h-4 stroke-[1.8]" />
+                  </a>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--bg)]/65 text-[var(--ink)] active:bg-[var(--surface-muted)]"
+                    aria-label="GitHub"
+                  >
+                    <Github className="w-4 h-4 stroke-[1.8]" />
+                  </a>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--bg)]/65 text-rose-500 dark:text-rose-400 active:bg-[var(--surface-muted)]"
+                    aria-label="Email"
+                  >
+                    <Mail className="w-4 h-4 stroke-[1.8]" />
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
