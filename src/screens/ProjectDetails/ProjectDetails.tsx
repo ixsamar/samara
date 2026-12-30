@@ -54,7 +54,7 @@ function PhoneBottomTabBar({ accentColor }: { accentColor: string }) {
   );
 }
 
-function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
+export function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
   if (poster.uiKind === 'grid') {
     return (
       <div className="flex-1 flex flex-col gap-2 mt-1.5 text-left">
@@ -493,12 +493,12 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
         className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md"
         style={{ paddingTop: 'var(--safe-top)' }}
       >
-        <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12 xl:px-14">
+        <div className="mx-auto flex h-12 sm:h-14 w-full max-w-[1440px] items-center justify-between gap-3 px-3.5 sm:px-8 lg:px-12 xl:px-14">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-[0.82rem] font-medium text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors cursor-pointer min-h-[36px] shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 sm:px-3.5 py-1 sm:py-1.5 text-[0.76rem] sm:text-[0.82rem] font-medium text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors cursor-pointer min-h-[32px] sm:min-h-[36px] shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -520,32 +520,36 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors cursor-pointer shrink-0"
           >
-            {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            {theme === 'light' ? <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
         </div>
       </header>
 
       <main
-        className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-14 py-5 sm:py-6 space-y-5"
-        style={{ paddingBottom: 'calc(3.5rem + var(--safe-bottom))' }}
+        className="mx-auto w-full max-w-[1440px] px-3.5 sm:px-8 lg:px-12 xl:px-14 py-3.5 sm:py-6 space-y-3.5 sm:space-y-5"
+        style={{ paddingBottom: 'calc(2.5rem + var(--safe-bottom))' }}
       >
         {/* Polished Hero Header Card */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
             <img
               src={project.image}
               alt={project.title}
-              className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl object-cover border border-[var(--border)] shadow-sm shrink-0"
+              className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl object-cover border border-[var(--border)] shadow-sm shrink-0 mt-0.5 sm:mt-0"
             />
             <div className="min-w-0">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-sky-600 dark:text-sky-400">
-                {project.category} · {project.organization} · {project.period}
+              <p className="font-mono text-[0.58rem] sm:text-[0.68rem] uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-sky-600 dark:text-sky-400">
+                <span>{project.category} · {project.organization}</span>
+                <span className="hidden sm:inline"> · {project.period}</span>
               </p>
-              <h1 className="arpit-section-title text-[var(--ink)] mt-0.5 truncate">
+              <h1 className="font-[family-name:var(--font-serif-brand)] italic font-medium text-[1.02rem] sm:text-[clamp(1.42rem,2.3vw,1.9rem)] leading-[1.25] tracking-[-0.01em] text-[var(--ink)] mt-0.5 sm:truncate">
                 {project.title}
               </h1>
+              <p className="sm:hidden font-mono text-[0.58rem] text-[var(--ink-muted)] mt-0.5">
+                {project.period}
+              </p>
             </div>
           </div>
 
@@ -561,71 +565,83 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
           </div>
         </div>
 
-        {/* Elevated App Store Metadata Pill Bar */}
-        <div className="grid grid-cols-3 lg:grid-cols-6 gap-y-3 gap-x-2 py-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm shadow-xs text-center">
-          <div className="px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+        {/* Mobile-only clean one-line summary (replaces cluttered 6-box grid) */}
+        <div className="flex sm:hidden flex-wrap items-center gap-x-2 gap-y-1 text-[0.68rem] font-mono text-[var(--ink-muted)] pb-2 border-b border-dashed border-[var(--border)]">
+          <span className="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            {project.status}
+          </span>
+          <span aria-hidden="true" className="opacity-45">·</span>
+          <span>{project.platform}</span>
+          <span aria-hidden="true" className="opacity-45">·</span>
+          <span>{project.posters.length} screens</span>
+        </div>
+
+        {/* Elevated App Store Metadata Pill Bar (desktop/tablet only) */}
+        <div className="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-y-3 gap-x-2 py-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm shadow-xs text-center">
+          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Category
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-[var(--ink)]">
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
               {project.category === 'Web & Mobile' ? 'Portfolio' : project.category}
             </p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)]">{project.organization}</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">{project.organization}</p>
           </div>
-          <div className="px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Year
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-[var(--ink)]">
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
               {project.yearLabel}
             </p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)]">Timeline</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Timeline</p>
           </div>
-          <div className="px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Status
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-emerald-600 dark:text-emerald-400">
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-emerald-600 dark:text-emerald-400">
               {project.status}
             </p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)]">Production</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Production</p>
           </div>
-          <div className="px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Developer
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-[var(--ink)]">Samara</p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)]">{project.role}</p>
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">Samara</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">{project.role}</p>
           </div>
-          <div className="px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Tech Stack
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-[var(--ink)]">
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
               {project.stack.length}+
             </p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)] truncate">{project.stack[0]}</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)] truncate">{project.stack[0]}</p>
           </div>
-          <div className="px-2">
-            <p className="text-[0.6rem] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <div className="px-1.5 sm:px-2">
+            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
               Screens
             </p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-[var(--ink)]">
+            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
               {project.posters.length}
             </p>
-            <p className="text-[0.66rem] text-[var(--ink-muted)]">Previews</p>
+            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Previews</p>
           </div>
         </div>
 
-        {/* Rich 5-Card Vertical App Store Gallery with Left/Right Arrows + Pagination Dots */}
-        <section className="space-y-3">
+        {/* Rich 5-Card Vertical App Store Gallery (Mobile: clean swipe, no obstructing arrows) */}
+        <section className="space-y-2.5 sm:space-y-3">
           <div className="relative px-0 sm:px-9">
             <button
               type="button"
               onClick={() => scrollRow(-1)}
               disabled={!canPrev}
               aria-label="Previous screenshots"
-              className={`inline-flex items-center justify-center absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm text-[var(--ink)] shadow-lg transition-all cursor-pointer ${
+              className={`hidden sm:inline-flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm text-[var(--ink)] shadow-lg transition-all cursor-pointer ${
                 canPrev
                   ? 'opacity-100 hover:scale-105 hover:border-[var(--ink-muted)]'
                   : 'opacity-25 cursor-not-allowed'
@@ -639,7 +655,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
               onClick={() => scrollRow(1)}
               disabled={!canNext}
               aria-label="Next screenshots"
-              className={`inline-flex items-center justify-center absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm text-[var(--ink)] shadow-lg transition-all cursor-pointer ${
+              className={`hidden sm:inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm text-[var(--ink)] shadow-lg transition-all cursor-pointer ${
                 canNext
                   ? 'opacity-100 hover:scale-105 hover:border-[var(--ink-muted)]'
                   : 'opacity-25 cursor-not-allowed'
@@ -651,7 +667,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
             <div
               ref={scrollRef}
               onScroll={syncArrows}
-              className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1.5 px-1"
+              className="flex gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1 px-0.5 sm:py-1.5 sm:px-1"
             >
               {project.posters.map((poster) => (
                 <motion.div
@@ -659,26 +675,26 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
                   whileHover={{ y: -3 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                   style={{ background: poster.gradientBottom }}
-                  className="snap-start shrink-0 w-[214px] sm:w-[228px] md:w-[238px] lg:w-[242px] aspect-[9/17.6] rounded-[26px] border border-black/[0.07] dark:border-white/15 px-3.5 pt-4.5 pb-3.5 flex flex-col text-zinc-900 shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
+                  className="snap-start shrink-0 w-[152px] sm:w-[228px] md:w-[238px] lg:w-[242px] aspect-[9/17.6] rounded-[18px] sm:rounded-[26px] border border-black/[0.07] dark:border-white/15 px-2 sm:px-3.5 pt-2.5 sm:pt-4.5 pb-2 sm:pb-3.5 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
                 >
-                  <h2 className="text-center text-[0.98rem] sm:text-[1.04rem] font-semibold leading-[1.18] tracking-tight text-zinc-900 px-1 shrink-0">
-                    <span className="block">{poster.headlineTop}</span>
-                    <span className="block">{poster.headlineBottom}</span>
+                  <h2 className="text-center text-[0.7rem] sm:text-[1.04rem] font-semibold leading-[1.16] tracking-tight text-zinc-900 px-0.5 sm:px-1 shrink-0">
+                    <span className="block truncate">{poster.headlineTop}</span>
+                    <span className="block truncate">{poster.headlineBottom}</span>
                   </h2>
 
                   {/* Sleek Titanium Portrait iPhone Frame */}
-                  <div className="mt-3 mx-auto w-[86%] flex-1 min-h-0 rounded-[26px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 p-[4px] shadow-[0_16px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/15 flex flex-col">
-                    <div className="rounded-[22px] bg-white px-2.5 pt-2 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                  <div className="mt-2 sm:mt-3 mx-auto w-[90%] sm:w-[86%] flex-1 min-h-0 rounded-[18px] sm:rounded-[26px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 p-[3px] sm:p-[4px] shadow-[0_10px_20px_rgba(0,0,0,0.16)] sm:shadow-[0_14px_26px_rgba(0,0,0,0.18)] ring-1 ring-black/15 flex flex-col">
+                    <div className="rounded-[15px] sm:rounded-[22px] bg-white px-1.5 sm:px-2.5 pt-1.5 sm:pt-2 pb-1 sm:pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
                       {/* Dynamic Island Status Bar */}
-                      <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                      <div className="flex items-center justify-between text-[6px] sm:text-[7.5px] font-mono text-zinc-500 mb-1 sm:mb-1.5 shrink-0">
                         <span className="font-semibold text-zinc-700">9:41</span>
-                        <span className="w-10 h-2.5 rounded-full bg-zinc-950 flex items-center justify-end pr-1">
-                          <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                        <span className="w-7 sm:w-10 h-1.5 sm:h-2.5 rounded-full bg-zinc-950 flex items-center justify-end pr-0.5 sm:pr-1">
+                          <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-zinc-700" />
                         </span>
                         <span>5G</span>
                       </div>
 
-                      <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight">
+                      <p className="text-[8px] sm:text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
                         {poster.screenTitle}
                       </p>
 
@@ -690,14 +706,14 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
             </div>
           </div>
 
-          {/* Pagination Dots + Device Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 px-1 sm:px-9">
-            <div className="flex items-center gap-2 text-[0.78rem] text-[var(--ink-secondary)]">
-              <Smartphone className="w-3.5 h-3.5 text-[var(--ink)]" />
-              <Tablet className="w-3.5 h-3.5 text-[var(--ink)]" />
-              <Monitor className="w-3.5 h-3.5 text-[var(--ink)]" />
-              <Globe className="w-3.5 h-3.5 text-[var(--ink)]" />
-              <span className="font-medium text-[var(--ink)] ml-1">{project.platform}</span>
+          {/* Pagination Dots + Device Row (Mobile: centered dots only) */}
+          <div className="flex items-center justify-center sm:justify-between gap-3 pt-0.5 sm:pt-1 px-0.5 sm:px-9">
+            <div className="hidden sm:flex items-center gap-2 text-[0.78rem] text-[var(--ink-secondary)]">
+              <Smartphone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
+              <Tablet className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
+              <Monitor className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
+              <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
+              <span className="font-medium text-[var(--ink)] ml-0.5 sm:ml-1">{project.platform}</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -709,7 +725,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
                   aria-label={`View screen ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     activeSlide === idx
-                      ? 'w-5 bg-[var(--ink)]'
+                      ? 'w-4 sm:w-5 bg-[var(--ink)]'
                       : 'w-1.5 bg-[var(--border)] hover:bg-[var(--ink-muted)]'
                   }`}
                 />
@@ -718,55 +734,55 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
           </div>
         </section>
 
-        {/* Details & Cover Showcase Card */}
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-4">
-            <div className="rounded-xl border border-[var(--border)] overflow-hidden p-1.5 bg-[var(--bg)]">
+        {/* Details & Cover Showcase Card (Mobile: clean About & bullet points without duplicate cover image) */}
+        <section className="rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-6 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+          <div className="hidden sm:block lg:col-span-4">
+            <div className="rounded-lg sm:rounded-xl border border-[var(--border)] overflow-hidden p-1 sm:p-1.5 bg-[var(--bg)]">
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-auto object-contain rounded-lg"
+                className="w-full aspect-[16/10] sm:aspect-auto h-auto object-cover sm:object-contain rounded-md sm:rounded-lg"
               />
             </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <div>
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-1.5 inline-flex items-center gap-1.5">
-                <FolderKanban className="w-3.5 h-3.5" />
+              <h3 className="font-mono text-[0.6rem] sm:text-[0.68rem] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)] mb-1 sm:mb-1.5 inline-flex items-center gap-1.5">
+                <FolderKanban className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 About Project
               </h3>
-              <p className="text-[0.92rem] leading-[1.65] text-[var(--ink-secondary)]">
+              <p className="text-[0.8rem] sm:text-[0.92rem] leading-[1.58] sm:leading-[1.65] text-[var(--ink-secondary)]">
                 {project.summary}
               </p>
             </div>
 
-            <div className="pt-3.5 border-t border-dashed border-[var(--border)]">
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-2.5">
+            <div className="pt-2.5 sm:pt-3.5 border-t border-dashed border-[var(--border)]">
+              <h3 className="font-mono text-[0.6rem] sm:text-[0.68rem] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)] mb-2 sm:mb-2.5">
                 Key Contributions
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1.5 sm:space-y-2">
                 {project.bullets.map((bullet, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-[0.9rem] text-[var(--ink)] leading-[1.58]"
+                    className="flex items-start gap-2 sm:gap-2.5 text-[0.78rem] sm:text-[0.9rem] text-[var(--ink)] leading-[1.52] sm:leading-[1.58]"
                   >
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5 text-emerald-500" />
                     <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-3.5 border-t border-dashed border-[var(--border)]">
-              <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-2">
+            <div className="pt-2.5 sm:pt-3.5 border-t border-dashed border-[var(--border)]">
+              <h3 className="font-mono text-[0.6rem] sm:text-[0.68rem] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)] mb-1.5 sm:mb-2">
                 Technologies Used
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[0.7rem] font-mono text-[var(--ink-secondary)]"
+                    className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[0.62rem] sm:text-[0.7rem] font-mono text-[var(--ink-secondary)]"
                   >
                     {tech}
                   </span>
@@ -779,18 +795,18 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
         {/* Smooth Previous / Next Project Switcher */}
         <nav
           aria-label="Project navigation"
-          className="flex items-center justify-between gap-4 pt-2"
+          className="flex items-center justify-between gap-2.5 sm:gap-4 pt-1 sm:pt-2"
         >
           {prevProject ? (
             <button
               type="button"
               onClick={() => onSelectProject(prevProject)}
-              className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[48%]"
+              className="group flex items-center gap-2 sm:gap-3 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4 py-2 sm:py-3 text-left hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[49%] sm:max-w-[48%]"
             >
-              <ArrowLeft className="w-4 h-4 shrink-0 text-[var(--ink-muted)] group-hover:-translate-x-0.5 transition-transform" />
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[var(--ink-muted)] group-hover:-translate-x-0.5 transition-transform" />
               <div className="min-w-0">
-                <p className="text-[0.64rem] font-mono uppercase text-[var(--ink-muted)]">Previous</p>
-                <p className="text-[0.86rem] font-semibold text-[var(--ink)] truncate">
+                <p className="text-[0.58rem] sm:text-[0.64rem] font-mono uppercase text-[var(--ink-muted)]">Previous</p>
+                <p className="text-[0.76rem] sm:text-[0.86rem] font-semibold text-[var(--ink)] truncate">
                   {prevProject.shortTitle}
                 </p>
               </div>
@@ -803,15 +819,15 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
             <button
               type="button"
               onClick={() => onSelectProject(nextProject)}
-              className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-right hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[48%]"
+              className="group flex items-center gap-2 sm:gap-3 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4 py-2 sm:py-3 text-right hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[49%] sm:max-w-[48%]"
             >
               <div className="min-w-0">
-                <p className="text-[0.64rem] font-mono uppercase text-[var(--ink-muted)]">Next</p>
-                <p className="text-[0.86rem] font-semibold text-[var(--ink)] truncate">
+                <p className="text-[0.58rem] sm:text-[0.64rem] font-mono uppercase text-[var(--ink-muted)]">Next</p>
+                <p className="text-[0.76rem] sm:text-[0.86rem] font-semibold text-[var(--ink)] truncate">
                   {nextProject.shortTitle}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 shrink-0 text-[var(--ink-muted)] group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[var(--ink-muted)] group-hover:translate-x-0.5 transition-transform" />
             </button>
           ) : (
             <span />

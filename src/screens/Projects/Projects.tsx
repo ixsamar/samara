@@ -1,9 +1,144 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Images } from 'lucide-react';
 import { PROJECTS, type ProjectFilter, type ProjectItem } from '../../data/projects';
+import { RichPhoneScreen } from '../ProjectDetails/ProjectDetails';
 
 const FILTERS: ProjectFilter[] = ['Apps', 'Websites', 'All'];
+
+const STAGE_W = 640;
+const STAGE_H = 400;
+
+/**
+ * Renders 3 real titanium iPhone mockups rising in a layered studio fan
+ * over a theme-aware pastel (light) / deep-glow (dark) backdrop.
+ */
+function ProjectTrioCover({ project }: { project: ProjectItem }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.45);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const { width, height } = el.getBoundingClientRect();
+      if (!width || !height) return;
+      setScale(Math.min(width / STAGE_W, height / STAGE_H));
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const threePosters = project.posters.slice(0, 3);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative h-full w-full overflow-hidden flex items-end justify-center select-none pointer-events-none bg-[var(--cover-bg)]"
+      aria-hidden="true"
+    >
+      {/* Theme-aware studio backdrop: soft project pastel in Light, deep charcoal + radial accent in Dark */}
+      <div
+        className="absolute inset-0 dark:hidden"
+        style={{
+          background: `radial-gradient(circle at 50% 18%, #ffffff 0%, ${project.accentFrom} 52%, ${project.accentTo} 100%)`,
+        }}
+      />
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          background: `radial-gradient(ellipse 80% 75% at 50% 28%, ${project.accentTo}32 0%, #17181c 62%, #111214 100%)`,
+        }}
+      />
+
+      {/* Subtle architectural glow ring behind the center phone */}
+      <div
+        className="absolute top-[14%] left-1/2 -translate-x-1/2 w-[54%] aspect-square rounded-full opacity-45 dark:opacity-25 blur-2xl"
+        style={{ background: project.accentTo }}
+      />
+
+      {/* Auto-scaled 3-phone floating stage */}
+      <div
+        className="relative z-10 shrink-0 flex items-end justify-center"
+        style={{
+          width: STAGE_W,
+          height: STAGE_H,
+          transform: `scale(${scale})`,
+          transformOrigin: 'center bottom',
+        }}
+      >
+        {/* Left Phone — straight & formal, slightly behind center */}
+        {threePosters[0] && (
+          <div className="absolute left-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 group-hover:-translate-y-2 z-10">
+            <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
+              <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                  <span className="font-semibold text-zinc-700">9:41</span>
+                  <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
+                  <span>5G</span>
+                </div>
+                <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                  {threePosters[0].screenTitle}
+                </p>
+                <RichPhoneScreen poster={threePosters[0]} />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Right Phone — straight & formal, slightly behind center */}
+        {threePosters[2] && (
+          <div className="absolute right-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-hover:-translate-y-2 z-10">
+            <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
+              <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                  <span className="font-semibold text-zinc-700">9:41</span>
+                  <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
+                  <span>5G</span>
+                </div>
+                <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                  {threePosters[2].screenTitle}
+                </p>
+                <RichPhoneScreen poster={threePosters[2]} />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Center Hero Phone — front & elevated, straight */}
+        {threePosters[1] && (
+          <div className="relative bottom-[-32px] w-[218px] h-[406px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.02] z-20">
+            <div className="h-full w-full rounded-[34px] bg-gradient-to-b from-zinc-500 via-zinc-900 to-zinc-800 p-[6.5px] shadow-[0_30px_60px_rgba(15,23,42,0.32)] dark:shadow-[0_32px_64px_rgba(0,0,0,0.75)] ring-1 ring-white/35 flex flex-col">
+              <div className="rounded-[27px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                <div className="flex items-center justify-between text-[8px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                  <span className="font-semibold text-zinc-800">9:41</span>
+                  <span className="w-12 h-3 rounded-full bg-zinc-950 flex items-center justify-end pr-1">
+                    <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                  </span>
+                  <span>5G</span>
+                </div>
+                <p className="text-[11px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                  {threePosters[1].screenTitle}
+                </p>
+                <RichPhoneScreen poster={threePosters[1]} />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Subtle bottom edge grounding shadow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-black/[0.08] dark:from-black/40 to-transparent z-30"
+      />
+    </div>
+  );
+}
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -70,57 +205,66 @@ export function Projects({ onSelectProject }: ProjectsProps) {
       {/* Cards with crisp cover images + multi-screen badge */}
       <motion.div layout className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5">
         <AnimatePresence mode="popLayout">
-          {visible.map((project, idx) => (
-            <motion.article
-              layout
-              key={project.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              onClick={() => onSelectProject(project)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm hover:border-[var(--ink-muted)] hover:shadow-md transition-all cursor-pointer"
-            >
-              {/* Cover Image with subtle screen-count badge */}
-              <div
-                className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)]"
-                style={{
-                  background: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})`,
-                }}
+          {visible.map((project, idx) => {
+            const showSingleImage = filter === 'Websites' || !project.types.includes('Apps');
+            return (
+              <motion.article
+                layout
+                key={project.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, delay: idx * 0.04 }}
+                onClick={() => onSelectProject(project)}
+                className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm hover:border-[var(--ink-muted)] hover:shadow-md transition-all cursor-pointer"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
-                <span className="inline-flex items-center gap-1 absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 rounded-full bg-black/65 backdrop-blur-sm px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[0.58rem] sm:text-[0.65rem] font-mono text-white">
-                  <Images className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                  {project.posters.length} screens
-                </span>
-              </div>
-
-              <div className="p-3 sm:p-5 flex-1 flex flex-col">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-2 mb-1.5 sm:mb-2">
-                  <h3 className="text-[0.86rem] sm:text-[1.08rem] font-semibold tracking-tight text-[var(--ink)] leading-snug min-w-0">
-                    {project.shortTitle}
-                  </h3>
-                  <span className="shrink-0 font-mono text-[0.62rem] sm:text-[0.7rem] font-semibold text-sky-600 dark:text-sky-400">
-                    {project.period.split('–')[1]?.trim() || project.period}
+                {/* Websites tab / web-only projects: single main cover image; Apps: 3-phone studio showcase */}
+                <div
+                  className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)]"
+                  style={
+                    showSingleImage
+                      ? { background: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})` }
+                      : undefined
+                  }
+                >
+                  {showSingleImage ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <ProjectTrioCover project={project} />
+                  )}
+                  <span className="inline-flex items-center gap-1 absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 z-40 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md border border-black/10 dark:border-white/15 px-1.5 sm:px-2 py-0.5 text-[0.55rem] sm:text-[0.62rem] font-mono font-medium text-zinc-800 dark:text-white shadow-xs">
+                    <Images className="w-2.5 h-2.5" />
+                    {project.posters.length} screens
                   </span>
                 </div>
 
-                <p className="text-[0.74rem] sm:text-[0.89rem] leading-[1.45] sm:leading-[1.58] text-[var(--ink-secondary)] line-clamp-3 sm:line-clamp-none flex-1">
-                  {project.summary}
-                </p>
+                <div className="p-3 sm:p-5 flex-1 flex flex-col">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-2 mb-1.5 sm:mb-2">
+                    <h3 className="text-[0.86rem] sm:text-[1.08rem] font-semibold tracking-tight text-[var(--ink)] leading-snug min-w-0">
+                      {project.shortTitle}
+                    </h3>
+                    <span className="shrink-0 font-mono text-[0.62rem] sm:text-[0.7rem] font-semibold text-sky-600 dark:text-sky-400">
+                      {project.period.split('–')[1]?.trim() || project.period}
+                    </span>
+                  </div>
 
-                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-dashed border-[var(--border)] flex items-center justify-between text-[0.74rem] sm:text-[0.85rem] font-medium text-[var(--ink-secondary)] group-hover:text-[var(--ink)] transition-colors">
-                  <span>More info</span>
-                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                  <p className="text-[0.74rem] sm:text-[0.89rem] leading-[1.45] sm:leading-[1.58] text-[var(--ink-secondary)] line-clamp-3 sm:line-clamp-none flex-1">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-dashed border-[var(--border)] flex items-center justify-between text-[0.74rem] sm:text-[0.85rem] font-medium text-[var(--ink-secondary)] group-hover:text-[var(--ink)] transition-colors">
+                    <span>More info</span>
+                    <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
     </section>

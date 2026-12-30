@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   Download,
+  ExternalLink,
   FileText,
   Loader2,
   Mail,
@@ -468,7 +469,8 @@ export function Contact({ onOpenResume }: ContactProps) {
                   title="Full screen"
                   className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--ink-muted)] transition-colors cursor-pointer"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 sm:hidden" />
+                  <Maximize2 className="w-3.5 h-3.5 hidden sm:block" />
                 </button>
               )}
 

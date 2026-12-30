@@ -183,7 +183,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             </a>
           </div>
 
-          {/* Desktop/Tablet Editorial Unified Action Buttons — unchanged */}
+          {/* Desktop/Tablet Editorial Unified Action Buttons */}
           <div className="hidden sm:flex mt-7 flex-wrap items-center gap-2.5">
             <a
               href="https://www.linkedin.com/in/samarareddy437/"
@@ -196,12 +196,29 @@ export function Hero({ onOpenResume }: HeroProps) {
               <ArrowUpRight className="w-3.5 h-3.5 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-4 py-2 text-[0.86rem] font-medium min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all whitespace-nowrap"
+            >
+              <Mail className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
+              <span>Gmail</span>
+            </a>
+
+            <a
+              href={`https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-4 py-2 text-[0.86rem] font-medium min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>WhatsApp</span>
+            </a>
+
             <button
               type="button"
               onClick={() => scrollTo('contact')}
-              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-4.5 py-2 text-[0.86rem] font-medium min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-4 py-2 text-[0.86rem] font-medium min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
             >
-              <Mail className="w-3.5 h-3.5 text-[var(--ink-secondary)]" />
               <span>Contact me</span>
             </button>
 

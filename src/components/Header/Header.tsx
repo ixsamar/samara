@@ -239,8 +239,10 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-[0.82rem] min-h-[40px] border transition-all active:scale-[0.98] ${
-                        isContact ? 'col-span-2' : ''
+                      className={`${
+                        item.id === 'off-the-clock' ? 'hidden sm:flex' : 'flex'
+                      } items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-[0.82rem] min-h-[40px] border transition-all active:scale-[0.98] ${
+                        isContact ? 'sm:col-span-2' : ''
                       } ${
                         isActive
                           ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)] font-semibold shadow-2xs'

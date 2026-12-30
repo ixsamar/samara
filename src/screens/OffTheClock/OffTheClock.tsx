@@ -16,7 +16,7 @@ export function OffTheClock() {
   const [activeFolder, setActiveFolder] = useState<OffTheClockFolder | null>(null);
 
   return (
-    <section id="off-the-clock" className="py-2.5 sm:py-8">
+    <section id="off-the-clock" className="hidden sm:block py-2.5 sm:py-8">
       <div className="mb-3.5 sm:mb-12">
         <h2
           data-perch
