@@ -45,26 +45,26 @@ export function SkillsFooter() {
       className="mt-2 border-t border-[var(--border)] bg-[var(--bg)]"
       style={{ paddingBottom: 'var(--safe-bottom)' }}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-14 py-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-14 py-4 sm:py-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div className="text-center lg:text-left shrink-0">
-            <p className="text-[0.9rem] text-[var(--ink-muted)]">
+            <p className="text-[0.76rem] sm:text-[0.9rem] text-[var(--ink-muted)]">
               © 2027 {PROFILE.name}.
             </p>
-            <p className="text-[0.76rem] text-[var(--ink-muted)]/75 mt-0.5 font-mono">
+            <p className="text-[0.62rem] sm:text-[0.76rem] leading-relaxed sm:leading-normal text-[var(--ink-muted)]/75 mt-0.5 font-mono">
               {PROFILE.location} · {PROFILE.role}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 sm:gap-2">
             {FOOTER_LINKS.map(({ label, href, icon: Icon, external }) => (
               <a
                 key={label}
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                className="inline-flex items-center gap-1.5 rounded-[7px] border border-black/10 dark:border-white/12 bg-white dark:bg-[#2a2a2e] px-2.5 py-1.5 text-[0.74rem] font-medium leading-none text-zinc-800 dark:text-zinc-100 hover:border-black/25 dark:hover:border-white/25 hover:bg-zinc-50 dark:hover:bg-[#323238] transition-colors min-h-[30px]"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-[7px] border border-black/10 dark:border-white/12 bg-white dark:bg-[#2a2a2e] px-2 sm:px-2.5 py-1 sm:py-1.5 text-[0.64rem] sm:text-[0.74rem] font-medium leading-none text-zinc-800 dark:text-zinc-100 hover:border-black/25 dark:hover:border-white/25 hover:bg-zinc-50 dark:hover:bg-[#323238] transition-colors min-h-[26px] sm:min-h-[30px]"
               >
-                <Icon className="w-3.5 h-3.5 shrink-0 stroke-[1.75]" />
+                <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 stroke-[1.75]" />
                 <span>{label}</span>
               </a>
             ))}

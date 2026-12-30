@@ -157,7 +157,7 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
               type="button"
               onClick={() => toggleSound()}
               aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
-              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
+              className="hidden sm:inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
             >
               {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 opacity-65" />}
             </button>

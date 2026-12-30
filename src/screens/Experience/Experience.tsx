@@ -295,10 +295,10 @@ export function Experience() {
                 return (
                   <div
                     key={ed.degree}
-                    className="py-4 first:pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="py-3.5 sm:py-4 first:pt-2 flex flex-row items-center justify-between gap-2 sm:gap-3"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="inline-flex h-[48px] w-[48px] sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-full overflow-hidden dark:bg-white/95">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="inline-flex h-[42px] w-[42px] sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-full overflow-hidden dark:bg-white/95">
                         <LogoImg
                           src={ed.logo}
                           alt={`${ed.institution} logo`}
@@ -313,23 +313,34 @@ export function Experience() {
                         />
                       </div>
 
-                      <div className="min-w-0 space-y-0.5">
-                        <p className="text-[0.98rem] font-semibold text-[var(--ink)] leading-snug">
-                          {ed.degree}
-                        </p>
-                        <p className="flex items-center gap-1.5 text-[0.83rem] text-[var(--ink-secondary)]">
-                          <Landmark className="w-3.5 h-3.5 shrink-0 text-[var(--ink-muted)]" />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-[0.92rem] sm:text-[0.98rem] font-semibold text-[var(--ink)] leading-snug truncate">
+                            {ed.degree}
+                          </p>
+                          <span className="sm:hidden inline-flex items-center gap-1 font-mono text-[0.6rem] text-[var(--ink-muted)] whitespace-nowrap shrink-0">
+                            <Calendar className="w-2.5 h-2.5 shrink-0" />
+                            {ed.period}
+                          </span>
+                        </div>
+                        <p className="flex items-center gap-1.5 text-[0.78rem] sm:text-[0.83rem] text-[var(--ink-secondary)]">
+                          <Landmark className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 text-[var(--ink-muted)]" />
                           <span className="truncate">{ed.institution}</span>
                         </p>
-                        <p className="flex items-center gap-1.5 text-[0.79rem] text-[var(--ink-muted)]">
-                          <Trophy className="w-3 h-3 shrink-0 text-indigo-500" />
-                          <span>{honor}</span>
-                        </p>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="flex items-center gap-1.5 text-[0.74rem] sm:text-[0.79rem] text-[var(--ink-muted)] min-w-0">
+                            <Trophy className="w-3 h-3 shrink-0 text-indigo-500" />
+                            <span className="truncate">{honor}</span>
+                          </p>
+                          <span className="sm:hidden font-mono text-[0.72rem] font-bold tabular-nums text-indigo-600 dark:text-indigo-400 shrink-0">
+                            {pct}%
+                          </span>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Clean box-free date & percentage */}
-                    <div className="flex sm:flex-col items-center sm:items-end gap-2 sm:gap-1 shrink-0 pl-[62px] sm:pl-0">
+                    {/* Clean box-free date & percentage (desktop/tablet unchanged) */}
+                    <div className="hidden sm:flex sm:flex-col items-center sm:items-end gap-2 sm:gap-1 shrink-0">
                       <span className="inline-flex items-center gap-1 font-mono text-[0.68rem] text-[var(--ink-muted)] whitespace-nowrap">
                         <Calendar className="w-3 h-3" />
                         {ed.period}

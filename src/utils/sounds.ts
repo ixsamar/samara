@@ -46,8 +46,12 @@ export function subscribeSound(fn: (enabled: boolean) => void): () => void {
   };
 }
 
+function isMobileViewport(): boolean {
+  return typeof window !== 'undefined' && window.innerWidth < 640;
+}
+
 function getContext(): AudioContext | null {
-  if (!soundEnabled || typeof window === 'undefined') return null;
+  if (!soundEnabled || typeof window === 'undefined' || isMobileViewport()) return null;
   const Ctx =
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
