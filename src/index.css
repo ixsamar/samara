@@ -420,6 +420,21 @@ body {
   animation: ambient-click-line-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes projects-tab-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.projects-tab-enter {
+  animation: projects-tab-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skill-flow-bar,
   .skill-flow-bar-soft,
@@ -432,7 +447,8 @@ body {
   .bird-dot-2,
   .bird-dot-3,
   .bird-note,
-  .ambient-click-line {
+  .ambient-click-line,
+  .projects-tab-enter {
     animation: none;
   }
 }

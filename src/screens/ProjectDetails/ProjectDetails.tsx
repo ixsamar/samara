@@ -28,12 +28,20 @@ import {
   Zap,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { PROJECTS, type ProjectItem, type ProjectScreenPoster } from '../../data/projects';
+import {
+  APP_PROJECT_ORDER,
+  PROJECTS,
+  WEBSITE_PROJECT_ORDER,
+  type ProjectFilter,
+  type ProjectItem,
+  type ProjectScreenPoster,
+} from '../../data/projects';
 
 interface ProjectDetailsProps {
   project: ProjectItem;
+  viewMode?: ProjectFilter;
   onBack: () => void;
-  onSelectProject: (project: ProjectItem) => void;
+  onSelectProject: (project: ProjectItem, mode?: ProjectFilter) => void;
 }
 
 const GRID_ICONS = [Zap, Layers, TrendingUp, Sparkles];
@@ -91,8 +99,8 @@ export function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
                 >
                   <Icon className="w-2.5 h-2.5" />
                 </div>
-                <p className="text-[9px] font-semibold text-zinc-900 leading-tight">{item.label}</p>
-                <p className="text-[7.5px] text-zinc-500 mt-0.5">{item.value}</p>
+                <p className="text-[8.5px] sm:text-[9px] font-semibold text-zinc-900 leading-tight truncate">{item.label}</p>
+                <p className="text-[7px] sm:text-[7.5px] text-zinc-500 mt-0.5 truncate">{item.value}</p>
               </div>
             );
           })}
@@ -349,16 +357,16 @@ export function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
           {poster.items.map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-[8.5px]"
+              className="flex items-center justify-between gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2 py-2 text-[8px] sm:text-[8.5px] min-w-0"
             >
-              <span className="inline-flex items-center gap-1.5 font-medium text-zinc-800">
+              <span className="inline-flex items-center gap-1.5 font-medium text-zinc-800 min-w-0">
                 <span
-                  className="w-2 h-2 rounded-full"
+                  className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0"
                   style={{ backgroundColor: poster.accentColor }}
                 />
-                {item.label}
+                <span className="truncate">{item.label}</span>
               </span>
-              <span className="font-mono font-semibold" style={{ color: poster.accentColor }}>
+              <span className="font-mono font-semibold shrink-0" style={{ color: poster.accentColor }}>
                 {item.value}
               </span>
             </div>
@@ -387,14 +395,14 @@ export function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
         {poster.items.map((item) => (
           <div
             key={item.label}
-            className="flex items-center justify-between rounded-xl border border-zinc-200/90 bg-zinc-50 px-2.5 py-2 text-[8.5px]"
+            className="flex items-center justify-between gap-1.5 rounded-xl border border-zinc-200/90 bg-zinc-50 px-2 py-2 text-[8px] sm:text-[8.5px] min-w-0"
           >
-            <span className="inline-flex items-center gap-1.5 font-medium text-zinc-800">
-              <FileCheck2 className="w-3 h-3 shrink-0" style={{ color: poster.accentColor }} />
-              {item.label}
+            <span className="inline-flex items-center gap-1 font-medium text-zinc-800 min-w-0">
+              <FileCheck2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" style={{ color: poster.accentColor }} />
+              <span className="truncate">{item.label}</span>
             </span>
             <span
-              className="rounded-full px-2 py-0.5 text-[7px] font-mono font-semibold text-white shrink-0"
+              className="rounded-full px-1.5 sm:px-2 py-0.5 text-[6.5px] sm:text-[7px] font-mono font-semibold text-white shrink-0"
               style={{ backgroundColor: poster.accentColor }}
             >
               {item.value}
@@ -422,7 +430,119 @@ export function RichPhoneScreen({ poster }: { poster: ProjectScreenPoster }) {
   );
 }
 
-export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDetailsProps) {
+/**
+ * Wide landscape website mockup inside a crisp macOS browser window,
+ * used on More Info pages for website-only projects.
+ */
+function WebBrowserScreen({
+  poster,
+  hostname,
+}: {
+  poster: ProjectScreenPoster;
+  hostname: string;
+}) {
+  return (
+    <div className="mt-2 sm:mt-3 w-full flex-1 min-h-0 rounded-[12px] sm:rounded-[16px] border border-black/10 bg-white shadow-[0_12px_28px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col">
+      {/* macOS Browser Chrome Bar */}
+      <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-zinc-100/95 border-b border-zinc-200/90 shrink-0">
+        <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#febc2e]" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#28c840]" />
+        </div>
+        <div className="flex-1 min-w-0 mx-auto max-w-[72%] rounded-md bg-white border border-zinc-200/80 px-2 py-0.5 flex items-center justify-center gap-1 text-[6.5px] sm:text-[8.5px] font-mono text-zinc-500">
+          <Lock className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-emerald-500 shrink-0" />
+          <span className="truncate">{hostname}</span>
+        </div>
+        <span className="w-6 shrink-0" aria-hidden="true" />
+      </div>
+
+      {/* Website Viewport */}
+      <div className="flex-1 min-h-0 p-2.5 sm:p-4 flex flex-col gap-2 sm:gap-3 text-left bg-white overflow-hidden">
+        {/* Mini Website Top Navbar */}
+        <div className="flex items-center justify-between gap-2 pb-1.5 sm:pb-2 border-b border-zinc-100 shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span
+              className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-[4px] shrink-0"
+              style={{ backgroundColor: poster.accentColor }}
+            />
+            <span className="text-[8px] sm:text-[10.5px] font-bold text-zinc-900 truncate">
+              {poster.screenTitle}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-3 text-[6.5px] sm:text-[8.5px] text-zinc-500 shrink-0">
+            <span>Home</span>
+            <span>Features</span>
+            <span
+              className="rounded-full px-1.5 sm:px-2 py-0.5 text-white font-semibold"
+              style={{ backgroundColor: poster.accentColor }}
+            >
+              Live
+            </span>
+          </div>
+        </div>
+
+        {/* Website Content Split */}
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-2 sm:gap-3">
+          {/* Left Hero Column */}
+          <div
+            className="col-span-5 rounded-lg sm:rounded-xl p-2 sm:p-3 text-white flex flex-col justify-between relative overflow-hidden"
+            style={{ background: `linear-gradient(145deg, ${poster.accentColor}, #0f172a)` }}
+          >
+            <Globe className="w-7 h-7 sm:w-11 sm:h-11 opacity-15 absolute -right-1 -bottom-1" />
+            <div>
+              <p className="text-[6px] sm:text-[7.5px] font-mono uppercase opacity-80">Web View</p>
+              <p className="text-[8.5px] sm:text-[12px] font-bold leading-tight mt-0.5">
+                {poster.headlineTop} {poster.headlineBottom}
+              </p>
+            </div>
+            <div className="mt-2 space-y-1">
+              <div className="h-1 w-4/5 rounded-full bg-white/35" />
+              <div className="h-1 w-3/5 rounded-full bg-white/25" />
+            </div>
+          </div>
+
+          {/* Right Cards / Chart Column */}
+          <div className="col-span-7 flex flex-col justify-between gap-1.5 sm:gap-2 min-w-0">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 flex-1">
+              {poster.items.slice(0, 4).map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-lg border border-zinc-200/80 bg-zinc-50/90 px-2 py-1.5 sm:p-2 flex flex-col justify-between min-w-0"
+                >
+                  <p className="text-[6.5px] sm:text-[8px] font-medium text-zinc-500 truncate">
+                    {item.label}
+                  </p>
+                  <p
+                    className="text-[8px] sm:text-[10.5px] font-mono font-bold truncate mt-0.5"
+                    style={{ color: poster.accentColor }}
+                  >
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-lg bg-zinc-50 border border-zinc-200/70 px-2 py-1 sm:py-1.5 flex items-center justify-between text-[6px] sm:text-[7.5px] text-zinc-500 shrink-0">
+              <span className="inline-flex items-center gap-1 truncate">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                Responsive web layout
+              </span>
+              <span className="font-mono font-semibold text-zinc-700 shrink-0">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProjectDetails({
+  project,
+  viewMode,
+  onBack,
+  onSelectProject,
+}: ProjectDetailsProps) {
   const { theme, toggleTheme } = useTheme();
   const pageScrollRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -430,9 +550,14 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
-  const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
-  const prevProject = currentIdx > 0 ? PROJECTS[currentIdx - 1] : null;
-  const nextProject = currentIdx < PROJECTS.length - 1 ? PROJECTS[currentIdx + 1] : null;
+  const orderedIds = viewMode === 'Websites' ? WEBSITE_PROJECT_ORDER : APP_PROJECT_ORDER;
+  const orderedList = orderedIds
+    .map((id) => PROJECTS.find((p) => p.id === id))
+    .filter((p): p is ProjectItem => Boolean(p));
+  const navList = orderedList.length > 0 ? orderedList : PROJECTS;
+  const currentIdx = navList.findIndex((p) => p.id === project.id);
+  const prevProject = currentIdx > 0 ? navList[currentIdx - 1] : null;
+  const nextProject = currentIdx >= 0 && currentIdx < navList.length - 1 ? navList[currentIdx + 1] : null;
 
   const syncArrows = () => {
     const el = scrollRef.current;
@@ -550,6 +675,17 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
               <p className="sm:hidden font-mono text-[0.58rem] text-[var(--ink-muted)] mt-0.5">
                 {project.period}
               </p>
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--ink)] text-[var(--bg)] px-2.5 py-1 text-[0.66rem] sm:text-[0.72rem] font-semibold hover:opacity-88 transition-opacity"
+                >
+                  <span>Visit Live Site</span>
+                  <ArrowRight className="w-3 h-3 -rotate-45" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -669,40 +805,62 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
               onScroll={syncArrows}
               className="flex gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1 px-0.5 sm:py-1.5 sm:px-1"
             >
-              {project.posters.map((poster) => (
-                <motion.div
-                  key={poster.headlineTop + poster.headlineBottom}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  style={{ background: poster.gradientBottom }}
-                  className="snap-start shrink-0 w-[152px] sm:w-[228px] md:w-[238px] lg:w-[242px] aspect-[9/17.6] rounded-[18px] sm:rounded-[26px] border border-black/[0.07] dark:border-white/15 px-2 sm:px-3.5 pt-2.5 sm:pt-4.5 pb-2 sm:pb-3.5 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
-                >
-                  <h2 className="text-center text-[0.7rem] sm:text-[1.04rem] font-semibold leading-[1.16] tracking-tight text-zinc-900 px-0.5 sm:px-1 shrink-0">
-                    <span className="block truncate">{poster.headlineTop}</span>
-                    <span className="block truncate">{poster.headlineBottom}</span>
-                  </h2>
+              {(() => {
+                const isWebsiteOnly = viewMode === 'Websites' || !project.types.includes('Apps');
+                const hostname = project.url
+                  ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+                  : `${project.shortTitle.toLowerCase().replace(/\s+/g, '')}.com`;
 
-                  {/* Sleek Titanium Portrait iPhone Frame */}
-                  <div className="mt-2 sm:mt-3 mx-auto w-[90%] sm:w-[86%] flex-1 min-h-0 rounded-[18px] sm:rounded-[26px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 p-[3px] sm:p-[4px] shadow-[0_10px_20px_rgba(0,0,0,0.16)] sm:shadow-[0_14px_26px_rgba(0,0,0,0.18)] ring-1 ring-black/15 flex flex-col">
-                    <div className="rounded-[15px] sm:rounded-[22px] bg-white px-1.5 sm:px-2.5 pt-1.5 sm:pt-2 pb-1 sm:pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
-                      {/* Dynamic Island Status Bar */}
-                      <div className="flex items-center justify-between text-[6px] sm:text-[7.5px] font-mono text-zinc-500 mb-1 sm:mb-1.5 shrink-0">
-                        <span className="font-semibold text-zinc-700">9:41</span>
-                        <span className="w-7 sm:w-10 h-1.5 sm:h-2.5 rounded-full bg-zinc-950 flex items-center justify-end pr-0.5 sm:pr-1">
-                          <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-zinc-700" />
-                        </span>
-                        <span>5G</span>
+                return project.posters.map((poster) =>
+                  isWebsiteOnly ? (
+                    <motion.div
+                      key={poster.headlineTop + poster.headlineBottom}
+                      whileHover={{ y: -3 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      style={{ background: poster.gradientBottom }}
+                      className="snap-start shrink-0 w-[268px] sm:w-[392px] md:w-[430px] aspect-[16/11] rounded-[18px] sm:rounded-[24px] border border-black/[0.07] dark:border-white/15 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
+                    >
+                      <h2 className="text-center text-[0.76rem] sm:text-[0.98rem] font-semibold leading-[1.18] tracking-tight text-zinc-900 px-1 shrink-0 truncate">
+                        {poster.headlineTop} {poster.headlineBottom}
+                      </h2>
+                      <WebBrowserScreen poster={poster} hostname={hostname} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key={poster.headlineTop + poster.headlineBottom}
+                      whileHover={{ y: -3 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      style={{ background: poster.gradientBottom }}
+                      className="snap-start shrink-0 w-[152px] sm:w-[228px] md:w-[238px] lg:w-[242px] aspect-[9/17.6] rounded-[18px] sm:rounded-[26px] border border-black/[0.07] dark:border-white/15 px-2 sm:px-3.5 pt-2.5 sm:pt-4.5 pb-2 sm:pb-3.5 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
+                    >
+                      <h2 className="text-center text-[0.7rem] sm:text-[1.04rem] font-semibold leading-[1.16] tracking-tight text-zinc-900 px-0.5 sm:px-1 shrink-0">
+                        <span className="block truncate">{poster.headlineTop}</span>
+                        <span className="block truncate">{poster.headlineBottom}</span>
+                      </h2>
+
+                      {/* Sleek Titanium Portrait iPhone Frame */}
+                      <div className="mt-2 sm:mt-3 mx-auto w-[90%] sm:w-[86%] flex-1 min-h-0 rounded-[18px] sm:rounded-[26px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 p-[3px] sm:p-[4px] shadow-[0_10px_20px_rgba(0,0,0,0.16)] sm:shadow-[0_14px_26px_rgba(0,0,0,0.18)] ring-1 ring-black/15 flex flex-col">
+                        <div className="rounded-[15px] sm:rounded-[22px] bg-white px-1.5 sm:px-2.5 pt-1.5 sm:pt-2 pb-1 sm:pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                          {/* Dynamic Island Status Bar */}
+                          <div className="flex items-center justify-between text-[6px] sm:text-[7.5px] font-mono text-zinc-500 mb-1 sm:mb-1.5 shrink-0">
+                            <span className="font-semibold text-zinc-700">9:41</span>
+                            <span className="w-7 sm:w-10 h-1.5 sm:h-2.5 rounded-full bg-zinc-950 flex items-center justify-end pr-0.5 sm:pr-1">
+                              <span className="w-0.5 h-0.5 sm:w-1 sm:h-1 rounded-full bg-zinc-700" />
+                            </span>
+                            <span>5G</span>
+                          </div>
+
+                          <p className="text-[8px] sm:text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                            {poster.screenTitle}
+                          </p>
+
+                          <RichPhoneScreen poster={poster} />
+                        </div>
                       </div>
-
-                      <p className="text-[8px] sm:text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
-                        {poster.screenTitle}
-                      </p>
-
-                      <RichPhoneScreen poster={poster} />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+                    </motion.div>
+                  )
+                );
+              })()}
             </div>
           </div>
 
@@ -800,7 +958,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
           {prevProject ? (
             <button
               type="button"
-              onClick={() => onSelectProject(prevProject)}
+              onClick={() => onSelectProject(prevProject, viewMode)}
               className="group flex items-center gap-2 sm:gap-3 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4 py-2 sm:py-3 text-left hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[49%] sm:max-w-[48%]"
             >
               <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[var(--ink-muted)] group-hover:-translate-x-0.5 transition-transform" />
@@ -818,7 +976,7 @@ export function ProjectDetails({ project, onBack, onSelectProject }: ProjectDeta
           {nextProject ? (
             <button
               type="button"
-              onClick={() => onSelectProject(nextProject)}
+              onClick={() => onSelectProject(nextProject, viewMode)}
               className="group flex items-center gap-2 sm:gap-3 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4 py-2 sm:py-3 text-right hover:border-[var(--ink-muted)] transition-colors cursor-pointer max-w-[49%] sm:max-w-[48%]"
             >
               <div className="min-w-0">

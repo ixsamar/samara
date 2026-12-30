@@ -112,7 +112,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
           {/* Single tight, resume-backed summary — highlights Dubai Government platforms */}
           <p className="mt-3.5 sm:mt-5 max-w-[68ch] font-[family-name:var(--font-sans)] font-normal tracking-[0.002em] text-[0.83rem] leading-[1.6] sm:text-[clamp(0.95rem,1.05vw,1.02rem)] sm:leading-[1.7] text-[var(--ink-secondary)]">
-            Senior Software Developer with 4+ years of experience turning enterprise requirements into
+            Senior Software Developer turning enterprise requirements into
             fast React Native &amp; React.js apps for{' '}
             <span className="font-semibold text-[var(--ink)]">Dubai Government projects</span>{' '}
             including{' '}
@@ -143,26 +143,8 @@ export function Hero({ onOpenResume }: HeroProps) {
             team leadership.
           </p>
 
-          {/* Mobile-only compact single-row 4-action bar: LinkedIn · Gmail · Resume · WhatsApp */}
+          {/* Mobile-only compact single-row 4-action bar: Resume · Gmail · WhatsApp · LinkedIn */}
           <div className="mt-4 grid sm:hidden grid-cols-4 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] divide-x divide-[var(--border)] overflow-hidden shadow-2xs">
-            <a
-              href="https://www.linkedin.com/in/samarareddy437/"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-1 py-2 px-1 text-[0.65rem] font-medium text-[var(--ink-secondary)] active:bg-[var(--surface-muted)] transition-colors whitespace-nowrap"
-            >
-              <Linkedin className="w-3 h-3 shrink-0 text-[#0a66c2] dark:text-[#60a5fa] stroke-[1.9]" />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="flex items-center justify-center gap-1 py-2 px-1 text-[0.65rem] font-medium text-[var(--ink-secondary)] active:bg-[var(--surface-muted)] transition-colors whitespace-nowrap"
-            >
-              <Mail className="w-3 h-3 shrink-0 text-rose-500 dark:text-rose-400 stroke-[1.9]" />
-              <span>Gmail</span>
-            </a>
-
             <button
               type="button"
               onClick={onOpenResume}
@@ -173,6 +155,14 @@ export function Hero({ onOpenResume }: HeroProps) {
             </button>
 
             <a
+              href={`mailto:${PROFILE.email}`}
+              className="flex items-center justify-center gap-1 py-2 px-1 text-[0.65rem] font-medium text-[var(--ink-secondary)] active:bg-[var(--surface-muted)] transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-3 h-3 shrink-0 text-rose-500 dark:text-rose-400 stroke-[1.9]" />
+              <span>Gmail</span>
+            </a>
+
+            <a
               href={`https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`}
               target="_blank"
               rel="noreferrer"
@@ -180,6 +170,16 @@ export function Hero({ onOpenResume }: HeroProps) {
             >
               <MessageCircle className="w-3 h-3 shrink-0 text-emerald-600 dark:text-emerald-400 stroke-[1.9]" />
               <span>WhatsApp</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/samarareddy437/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-1 py-2 px-1 text-[0.65rem] font-medium text-[var(--ink-secondary)] active:bg-[var(--surface-muted)] transition-colors whitespace-nowrap"
+            >
+              <Linkedin className="w-3 h-3 shrink-0 text-[#0a66c2] dark:text-[#60a5fa] stroke-[1.9]" />
+              <span>LinkedIn</span>
             </a>
           </div>
 

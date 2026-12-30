@@ -9,13 +9,25 @@ import { Experience } from '../Experience';
 import { OffTheClock } from '../OffTheClock';
 import { Contact } from '../Contact';
 import { SkillsFooter } from '../SkillsFooter';
-import type { ProjectItem } from '../../data/projects';
+import type { ProjectFilter, ProjectItem } from '../../data/projects';
 
 export function Home() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [resumeOpen, setResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedMode, setSelectedMode] = useState<ProjectFilter>('Apps');
   const navLockUntilRef = useRef<number>(0);
+
+  const openProject = (project: ProjectItem, mode?: ProjectFilter) => {
+    setSelectedProject(project);
+    if (mode) {
+      setSelectedMode(mode);
+    } else if (!project.types.includes('Apps')) {
+      setSelectedMode('Websites');
+    } else {
+      setSelectedMode('Apps');
+    }
+  };
 
   const handleSelectSection = (id: string) => {
     setActiveSection(id);
@@ -98,7 +110,7 @@ export function Home() {
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-14">
             <main>
               <Hero onOpenResume={() => setResumeOpen(true)} />
-              <Projects onSelectProject={setSelectedProject} />
+              <Projects onSelectProject={openProject} />
               <Experience />
               <OffTheClock />
               <Contact onOpenResume={() => setResumeOpen(true)} />
@@ -115,8 +127,9 @@ export function Home() {
           <ProjectDetails
             key="project-details-screen"
             project={selectedProject}
+            viewMode={selectedMode}
             onBack={() => setSelectedProject(null)}
-            onSelectProject={setSelectedProject}
+            onSelectProject={openProject}
           />
         )}
       </AnimatePresence>
