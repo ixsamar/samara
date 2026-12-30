@@ -35,31 +35,31 @@ export function Hero({ onOpenResume }: HeroProps) {
           {/* Editorial Italic Greeting (Arpit Bhayani exact scale & calm monochrome) */}
           <h1
             data-perch
-            className="font-[family-name:var(--font-serif-brand)] italic font-medium text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.18] tracking-[-0.01em] text-[var(--ink)] inline-block"
+            className="font-[family-name:var(--font-serif-brand)] italic font-medium text-[1.5rem] sm:text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.2] sm:leading-[1.18] tracking-[-0.01em] text-[var(--ink)] inline-block"
           >
             Hey, I am {PROFILE.name}
           </h1>
 
           {/* Signature Italic Accent Tagline — exact Arpit Bhayani coral tone */}
-          <p className="mt-2 sm:mt-2.5 block w-fit font-[family-name:var(--font-serif-brand)] italic font-medium text-[clamp(1rem,1.6vw,1.28rem)] leading-[1.4] text-[#d14358] dark:text-[#e06c75]">
+          <p className="mt-1.5 sm:mt-2.5 block w-fit font-[family-name:var(--font-serif-brand)] italic font-medium text-[0.85rem] sm:text-[clamp(1rem,1.6vw,1.28rem)] leading-[1.4] text-[#d14358] dark:text-[#e06c75]">
             Senior Software Developer —{' '}
             <span data-bird-mother-home>React Native &amp; Gen AI</span>
           </p>
 
           {/* Status metadata row */}
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.84rem] sm:text-[0.88rem] text-[var(--ink-muted)]">
+          <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1.5 sm:gap-y-2 text-[0.76rem] sm:text-[0.88rem] text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               {PROFILE.location}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-2.5 py-0.5 text-[0.72rem] font-medium text-[var(--ink-secondary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-2 sm:px-2.5 py-0.5 text-[0.68rem] sm:text-[0.72rem] font-medium text-[var(--ink-secondary)]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
               Open to Senior Roles
             </span>
           </div>
 
           {/* Eye-Tracking Headline Line — calm weight matching Lora + Source Sans 3 */}
-          <p className="mt-5 sm:mt-6 text-[clamp(1.1rem,2vw,1.5rem)] font-semibold leading-[1.38] tracking-[-0.015em] text-[var(--ink-muted)]">
+          <p className="mt-4 sm:mt-6 text-[0.98rem] sm:text-[clamp(1.1rem,2vw,1.5rem)] font-semibold leading-[1.42] sm:leading-[1.38] tracking-[-0.015em] text-[var(--ink-muted)]">
             Turning complex mobile &amp; AI ideas into clean{' '}
             <span className="inline-block whitespace-nowrap">
               <EyeTracker />
@@ -70,7 +70,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           </p>
 
           {/* Single tight, resume-backed summary — highlights Dubai Government platforms */}
-          <p className="mt-5 max-w-[68ch] arpit-body text-[var(--ink-secondary)]">
+          <p className="mt-3.5 sm:mt-5 max-w-[68ch] font-[family-name:var(--font-sans)] font-normal tracking-[0.002em] text-[0.83rem] leading-[1.6] sm:text-[clamp(0.95rem,1.05vw,1.02rem)] sm:leading-[1.7] text-[var(--ink-secondary)]">
             Senior Software Developer with 4+ years of experience turning enterprise requirements into
             fast React Native &amp; React.js apps for{' '}
             <span className="font-semibold text-[var(--ink)]">Dubai Government projects</span>{' '}
@@ -103,33 +103,33 @@ export function Hero({ onOpenResume }: HeroProps) {
           </p>
 
           {/* Editorial Unified Action Buttons (matches footer & Experience dotted style) */}
-          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+          <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <a
               href="https://www.linkedin.com/in/samarareddy437/"
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-[9px] bg-[var(--ink)] text-[var(--bg)] px-4.5 py-2 text-[0.86rem] font-semibold min-h-[40px] shadow-xs hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all"
+              className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[9px] bg-[var(--ink)] text-[var(--bg)] px-2.5 sm:px-4.5 py-1.5 sm:py-2 text-[0.74rem] sm:text-[0.86rem] font-semibold min-h-[36px] sm:min-h-[40px] shadow-xs hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all whitespace-nowrap"
             >
-              <Linkedin className="w-4 h-4" />
+              <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <button
               type="button"
               onClick={() => scrollTo('contact')}
-              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-4.5 py-2 text-[0.86rem] font-medium min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[9px] border border-black/12 dark:border-white/15 bg-[var(--surface)] text-[var(--ink)] px-2.5 sm:px-4.5 py-1.5 sm:py-2 text-[0.74rem] sm:text-[0.86rem] font-medium min-h-[36px] sm:min-h-[40px] shadow-2xs hover:border-black/28 dark:hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
             >
-              <Mail className="w-3.5 h-3.5 text-[var(--ink-secondary)]" />
+              <Mail className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-secondary)]" />
               <span>Contact me</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center justify-center gap-2 rounded-[9px] border border-dotted border-zinc-400/80 dark:border-zinc-500/80 bg-transparent text-[var(--ink-secondary)] px-4 py-2 text-[0.86rem] font-medium min-h-[40px] hover:text-[var(--ink)] hover:border-[var(--ink)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[9px] border border-dotted border-zinc-400/80 dark:border-zinc-500/80 bg-transparent text-[var(--ink-secondary)] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[0.74rem] sm:text-[0.86rem] font-medium min-h-[36px] sm:min-h-[40px] hover:text-[var(--ink)] hover:border-[var(--ink)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5" />
+              <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>View Resume</span>
             </button>
           </div>

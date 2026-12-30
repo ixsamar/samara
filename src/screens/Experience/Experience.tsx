@@ -181,13 +181,13 @@ export function Experience() {
 
                 {/* Company Logo + Title (bold) / Linked Company Name + Right-aligned Date & Location */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
-                  <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
                     <a
                       href={exp.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
                       title={`View ${exp.company} on LinkedIn`}
-                      className="inline-flex h-12 w-12 sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-xs hover:scale-105 hover:shadow-sm transition-all overflow-hidden"
+                      className="inline-flex h-11 w-11 sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-xs hover:scale-105 hover:shadow-sm transition-all overflow-hidden"
                     >
                       <img
                         src={exp.logo}
@@ -196,7 +196,7 @@ export function Experience() {
                       />
                     </a>
                     <div className="min-w-0">
-                      <h3 className="text-[1.18rem] sm:text-[1.28rem] font-bold tracking-tight leading-tight text-[var(--ink)]">
+                      <h3 className="text-[0.98rem] sm:text-[1.28rem] font-semibold sm:font-bold tracking-tight leading-snug sm:leading-tight text-[var(--ink)]">
                         {exp.role}
                       </h3>
                       <p className="mt-0.5">
@@ -204,7 +204,7 @@ export function Experience() {
                           href={exp.linkedinUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className={`group inline-flex items-center gap-1 font-[family-name:var(--font-serif-brand)] italic font-medium text-[0.98rem] sm:text-[1.02rem] transition-opacity hover:opacity-100 ${
+                          className={`group inline-flex items-center gap-1 font-[family-name:var(--font-serif-brand)] italic font-medium text-[0.83rem] sm:text-[1.02rem] transition-opacity hover:opacity-100 ${
                             idx === 0
                               ? 'text-orange-600/85 dark:text-orange-400/90'
                               : 'text-blue-600/85 dark:text-blue-400/90'
@@ -217,7 +217,7 @@ export function Experience() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:items-end gap-1.5 shrink-0 self-start pl-[62px] sm:pl-0">
+                  <div className="flex flex-col sm:items-end gap-1.5 shrink-0 self-start pl-[56px] sm:pl-0">
                     <span
                       className={`font-mono text-[0.68rem] font-semibold bg-[var(--surface-muted)] px-2.5 py-1 rounded-full ${
                         idx === 0

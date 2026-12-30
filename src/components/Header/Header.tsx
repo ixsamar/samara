@@ -74,7 +74,7 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
               e.preventDefault();
               handleNavClick('hero');
             }}
-            className="font-[family-name:var(--font-serif-brand)] italic font-semibold text-[1.35rem] sm:text-[1.48rem] tracking-[-0.015em] text-[var(--ink)] hover:opacity-80 transition-opacity whitespace-nowrap"
+            className="font-[family-name:var(--font-serif-brand)] italic font-semibold text-[1.15rem] sm:text-[1.48rem] tracking-[-0.015em] text-[var(--ink)] hover:opacity-80 transition-opacity whitespace-nowrap"
             aria-label="Samara — Back to top"
           >
             {PROFILE.name}
@@ -152,12 +152,12 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
           </div>
 
           {/* Mobile / Tablet Controls */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => toggleSound()}
               aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
             >
               {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 opacity-65" />}
             </button>
@@ -165,7 +165,7 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -174,9 +174,9 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-[18px] h-[18px] sm:w-5 sm:h-5" /> : <Menu className="w-[18px] h-[18px] sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
@@ -204,7 +204,7 @@ export function Header({ activeSection, onSelectSection, onOpenResume }: HeaderP
                       e.preventDefault();
                       handleNavClick(item.id);
                     }}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] min-h-[44px] transition-colors ${
+                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.95rem] min-h-[40px] transition-colors ${
                       isActive
                         ? `bg-[var(--surface-muted)] font-semibold ${item.activeColor}`
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)]'
