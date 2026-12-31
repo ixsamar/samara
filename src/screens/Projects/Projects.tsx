@@ -67,7 +67,7 @@ function ProjectTrioCover({ project }: { project: ProjectItem }) {
         style={{ background: project.accentTo }}
       />
 
-      {/* Auto-scaled 3-phone floating stage */}
+      {/* Auto-scaled 3-card floating stage (uses real store screenshots when provided) */}
       <div
         className="relative z-10 shrink-0 flex items-end justify-center"
         style={{
@@ -77,63 +77,108 @@ function ProjectTrioCover({ project }: { project: ProjectItem }) {
           transformOrigin: 'center bottom',
         }}
       >
-        {/* Left Phone — straight & formal, slightly behind center */}
-        {threePosters[0] && (
-          <div className="absolute left-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 group-hover:-translate-y-2 z-10">
-            <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
-              <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
-                <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
-                  <span className="font-semibold text-zinc-700">9:41</span>
-                  <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
-                  <span>5G</span>
-                </div>
-                <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
-                  {threePosters[0].screenTitle}
-                </p>
-                <RichPhoneScreen poster={threePosters[0]} />
-              </div>
+        {project.posterImages && project.posterImages.length >= 3 ? (
+          <>
+            {/* Left Real Store Screenshot */}
+            <div
+              style={{ backgroundColor: project.posterBg || project.accentFrom }}
+              className="absolute left-[34px] bottom-[-28px] w-[198px] h-[352px] rounded-[20px] overflow-hidden border border-black/10 dark:border-white/15 shadow-[0_20px_38px_rgba(15,23,42,0.22)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 group-hover:-translate-y-2 z-10"
+            >
+              <img
+                src={project.posterImages[0]}
+                alt={`${project.shortTitle} preview 1`}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
-          </div>
-        )}
 
-        {/* Right Phone — straight & formal, slightly behind center */}
-        {threePosters[2] && (
-          <div className="absolute right-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-hover:-translate-y-2 z-10">
-            <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
-              <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
-                <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
-                  <span className="font-semibold text-zinc-700">9:41</span>
-                  <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
-                  <span>5G</span>
-                </div>
-                <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
-                  {threePosters[2].screenTitle}
-                </p>
-                <RichPhoneScreen poster={threePosters[2]} />
-              </div>
+            {/* Right Real Store Screenshot */}
+            <div
+              style={{ backgroundColor: project.posterBg || project.accentFrom }}
+              className="absolute right-[34px] bottom-[-28px] w-[198px] h-[352px] rounded-[20px] overflow-hidden border border-black/10 dark:border-white/15 shadow-[0_20px_38px_rgba(15,23,42,0.22)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-hover:-translate-y-2 z-10"
+            >
+              <img
+                src={project.posterImages[2]}
+                alt={`${project.shortTitle} preview 3`}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
-          </div>
-        )}
 
-        {/* Center Hero Phone — front & elevated, straight */}
-        {threePosters[1] && (
-          <div className="relative bottom-[-32px] w-[218px] h-[406px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.02] z-20">
-            <div className="h-full w-full rounded-[34px] bg-gradient-to-b from-zinc-500 via-zinc-900 to-zinc-800 p-[6.5px] shadow-[0_30px_60px_rgba(15,23,42,0.32)] dark:shadow-[0_32px_64px_rgba(0,0,0,0.75)] ring-1 ring-white/35 flex flex-col">
-              <div className="rounded-[27px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
-                <div className="flex items-center justify-between text-[8px] font-mono text-zinc-500 mb-1.5 shrink-0">
-                  <span className="font-semibold text-zinc-800">9:41</span>
-                  <span className="w-12 h-3 rounded-full bg-zinc-950 flex items-center justify-end pr-1">
-                    <span className="w-1 h-1 rounded-full bg-zinc-700" />
-                  </span>
-                  <span>5G</span>
-                </div>
-                <p className="text-[11px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
-                  {threePosters[1].screenTitle}
-                </p>
-                <RichPhoneScreen poster={threePosters[1]} />
-              </div>
+            {/* Center Hero Real Store Screenshot (Dashboard) */}
+            <div
+              style={{ backgroundColor: project.posterBg || project.accentFrom }}
+              className="relative bottom-[-20px] w-[216px] h-[384px] rounded-[22px] overflow-hidden border border-black/12 dark:border-white/20 shadow-[0_28px_56px_rgba(15,23,42,0.3)] dark:shadow-[0_32px_64px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.02] z-20"
+            >
+              <img
+                src={project.posterImages[1]}
+                alt={`${project.shortTitle} preview 2`}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
-          </div>
+          </>
+        ) : (
+          <>
+            {/* Left Phone — straight & formal, slightly behind center */}
+            {threePosters[0] && (
+              <div className="absolute left-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 group-hover:-translate-y-2 z-10">
+                <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
+                  <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                    <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                      <span className="font-semibold text-zinc-700">9:41</span>
+                      <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
+                      <span>5G</span>
+                    </div>
+                    <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                      {threePosters[0].screenTitle}
+                    </p>
+                    <RichPhoneScreen poster={threePosters[0]} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Right Phone — straight & formal, slightly behind center */}
+            {threePosters[2] && (
+              <div className="absolute right-[38px] bottom-[-40px] w-[196px] h-[386px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-hover:-translate-y-2 z-10">
+                <div className="h-full w-full rounded-[30px] bg-gradient-to-b from-zinc-600 via-zinc-900 to-zinc-800 p-[5.5px] shadow-[0_20px_38px_rgba(15,23,42,0.2)] dark:shadow-[0_22px_42px_rgba(0,0,0,0.58)] ring-1 ring-white/25 flex flex-col">
+                  <div className="rounded-[25px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                    <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                      <span className="font-semibold text-zinc-700">9:41</span>
+                      <span className="w-11 h-2.5 rounded-full bg-zinc-950" />
+                      <span>5G</span>
+                    </div>
+                    <p className="text-[10.5px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                      {threePosters[2].screenTitle}
+                    </p>
+                    <RichPhoneScreen poster={threePosters[2]} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Center Hero Phone — front & elevated, straight */}
+            {threePosters[1] && (
+              <div className="relative bottom-[-32px] w-[218px] h-[406px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.02] z-20">
+                <div className="h-full w-full rounded-[34px] bg-gradient-to-b from-zinc-500 via-zinc-900 to-zinc-800 p-[6.5px] shadow-[0_30px_60px_rgba(15,23,42,0.32)] dark:shadow-[0_32px_64px_rgba(0,0,0,0.75)] ring-1 ring-white/35 flex flex-col">
+                  <div className="rounded-[27px] bg-white px-2.5 pt-2.5 pb-1.5 flex flex-col flex-1 min-h-0 overflow-hidden">
+                    <div className="flex items-center justify-between text-[8px] font-mono text-zinc-500 mb-1.5 shrink-0">
+                      <span className="font-semibold text-zinc-800">9:41</span>
+                      <span className="w-12 h-3 rounded-full bg-zinc-950 flex items-center justify-end pr-1">
+                        <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                      </span>
+                      <span>5G</span>
+                    </div>
+                    <p className="text-[11px] font-bold text-zinc-900 text-left shrink-0 tracking-tight truncate">
+                      {threePosters[1].screenTitle}
+                    </p>
+                    <RichPhoneScreen poster={threePosters[1]} />
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
 
@@ -267,6 +312,9 @@ export function Projects({ onSelectProject }: ProjectsProps) {
 
   const renderCard = (project: ProjectItem) => {
     const showSingleImage = filter === 'Websites' || !project.types.includes('Apps');
+    const screenCount = showSingleImage && project.webImages?.length
+      ? project.webImages.length
+      : project.posters.length;
     return (
       <article
         key={project.id}
@@ -294,7 +342,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           )}
           <span className="inline-flex items-center gap-1 absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 z-40 rounded-full bg-white/85 dark:bg-black/65 backdrop-blur-md border border-black/10 dark:border-white/15 px-1.5 sm:px-2 py-0.5 text-[0.55rem] sm:text-[0.62rem] font-mono font-medium text-zinc-800 dark:text-white shadow-xs">
             <Images className="w-2.5 h-2.5" />
-            {project.posters.length} screens
+            {screenCount} screens
           </span>
         </div>
 

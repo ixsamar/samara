@@ -14,15 +14,12 @@ import {
   Home as HomeIcon,
   Layers,
   Lock,
-  Monitor,
   Moon,
   Rocket,
   Search,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Sun,
-  Tablet,
   TrendingUp,
   User,
   Zap,
@@ -559,6 +556,12 @@ export function ProjectDetails({
   const prevProject = currentIdx > 0 ? navList[currentIdx - 1] : null;
   const nextProject = currentIdx >= 0 && currentIdx < navList.length - 1 ? navList[currentIdx + 1] : null;
 
+  const isWebsiteMode = viewMode === 'Websites' || !project.types.includes('Apps');
+  const displayScreenCount =
+    isWebsiteMode && project.webImages?.length
+      ? project.webImages.length
+      : project.posters.length;
+
   const syncArrows = () => {
     const el = scrollRef.current;
     if (!el) return;
@@ -566,7 +569,7 @@ export function ProjectDetails({
     setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
     const cardWidth = el.firstElementChild?.getBoundingClientRect().width ?? 240;
     const idx = Math.round(el.scrollLeft / (cardWidth + 16));
-    setActiveSlide(Math.max(0, Math.min(project.posters.length - 1, idx)));
+    setActiveSlide(Math.max(0, Math.min(displayScreenCount - 1, idx)));
   };
 
   useEffect(() => {
@@ -631,7 +634,7 @@ export function ProjectDetails({
 
             <div className="hidden sm:flex items-center gap-2 min-w-0">
               <img
-                src={project.image}
+                src={project.icon || project.image}
                 alt=""
                 className="w-7 h-7 rounded-lg object-cover border border-[var(--border)] shrink-0"
               />
@@ -660,9 +663,9 @@ export function ProjectDetails({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
             <img
-              src={project.image}
+              src={project.icon || project.image}
               alt={project.title}
-              className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl object-cover border border-[var(--border)] shadow-sm shrink-0 mt-0.5 sm:mt-0"
+              className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl object-cover border border-[var(--border)] shadow-sm shrink-0 mt-0.5 sm:mt-0 bg-white"
             />
             <div className="min-w-0">
               <p className="font-mono text-[0.58rem] sm:text-[0.68rem] uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-sky-600 dark:text-sky-400">
@@ -675,34 +678,53 @@ export function ProjectDetails({
               <p className="sm:hidden font-mono text-[0.58rem] text-[var(--ink-muted)] mt-0.5">
                 {project.period}
               </p>
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--ink)] text-[var(--bg)] px-2.5 py-1 text-[0.66rem] sm:text-[0.72rem] font-semibold hover:opacity-88 transition-opacity"
-                >
-                  <span>Visit Live Site</span>
-                  <ArrowRight className="w-3 h-3 -rotate-45" />
-                </a>
+              {(project.url || project.appStoreUrl || project.playStoreUrl) && (
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  {project.appStoreUrl && (
+                    <a
+                      href={project.appStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[var(--ink)] text-[var(--bg)] px-2.5 py-1 text-[0.66rem] sm:text-[0.72rem] font-semibold hover:opacity-88 transition-opacity"
+                    >
+                      <span>App Store</span>
+                      <ArrowRight className="w-3 h-3 -rotate-45" />
+                    </a>
+                  )}
+                  {project.playStoreUrl && (
+                    <a
+                      href={project.playStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[var(--ink)] text-[var(--bg)] px-2.5 py-1 text-[0.66rem] sm:text-[0.72rem] font-semibold hover:opacity-88 transition-opacity"
+                    >
+                      <span>Google Play</span>
+                      <ArrowRight className="w-3 h-3 -rotate-45" />
+                    </a>
+                  )}
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.66rem] sm:text-[0.72rem] font-semibold transition-colors ${
+                        project.appStoreUrl || project.playStoreUrl
+                          ? 'border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink-muted)]'
+                          : 'bg-[var(--ink)] text-[var(--bg)] hover:opacity-88'
+                      }`}
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowRight className="w-3 h-3 -rotate-45" />
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>
-
-          <div className="hidden md:flex items-center gap-2 shrink-0">
-            {project.stack.slice(0, 3).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[0.7rem] font-mono text-[var(--ink-secondary)]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
         </div>
 
-        {/* Mobile-only clean one-line summary (replaces cluttered 6-box grid) */}
-        <div className="flex sm:hidden flex-wrap items-center gap-x-2 gap-y-1 text-[0.68rem] font-mono text-[var(--ink-muted)] pb-2 border-b border-dashed border-[var(--border)]">
+        {/* Clean single-line summary for both mobile & desktop */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.68rem] sm:text-[0.74rem] font-mono text-[var(--ink-muted)] pb-2.5 border-b border-dashed border-[var(--border)]">
           <span className="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {project.status}
@@ -710,63 +732,7 @@ export function ProjectDetails({
           <span aria-hidden="true" className="opacity-45">·</span>
           <span>{project.platform}</span>
           <span aria-hidden="true" className="opacity-45">·</span>
-          <span>{project.posters.length} screens</span>
-        </div>
-
-        {/* Elevated App Store Metadata Pill Bar (desktop/tablet only) */}
-        <div className="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-y-3 gap-x-2 py-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm shadow-xs text-center">
-          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Category
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
-              {project.category === 'Web & Mobile' ? 'Portfolio' : project.category}
-            </p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">{project.organization}</p>
-          </div>
-          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Year
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
-              {project.yearLabel}
-            </p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Timeline</p>
-          </div>
-          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Status
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-emerald-600 dark:text-emerald-400">
-              {project.status}
-            </p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Production</p>
-          </div>
-          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Developer
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">Samara</p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">{project.role}</p>
-          </div>
-          <div className="px-1.5 sm:px-2 lg:border-r border-[var(--border)]">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Tech Stack
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
-              {project.stack.length}+
-            </p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)] truncate">{project.stack[0]}</p>
-          </div>
-          <div className="px-1.5 sm:px-2">
-            <p className="text-[0.52rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)]">
-              Screens
-            </p>
-            <p className="mt-0.5 text-[0.78rem] sm:text-[0.9rem] font-semibold text-[var(--ink)]">
-              {project.posters.length}
-            </p>
-            <p className="text-[0.58rem] sm:text-[0.66rem] text-[var(--ink-muted)]">Previews</p>
-          </div>
+          <span>{displayScreenCount} screens</span>
         </div>
 
         {/* Rich 5-Card Vertical App Store Gallery (Mobile: clean swipe, no obstructing arrows) */}
@@ -806,26 +772,86 @@ export function ProjectDetails({
               className="flex gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1 px-0.5 sm:py-1.5 sm:px-1"
             >
               {(() => {
-                const isWebsiteOnly = viewMode === 'Websites' || !project.types.includes('Apps');
+                const isWebsiteOnly = isWebsiteMode;
                 const hostname = project.url
                   ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
                   : `${project.shortTitle.toLowerCase().replace(/\s+/g, '')}.com`;
 
-                return project.posters.map((poster) =>
-                  isWebsiteOnly ? (
-                    <motion.div
-                      key={poster.headlineTop + poster.headlineBottom}
-                      whileHover={{ y: -3 }}
-                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      style={{ background: poster.gradientBottom }}
-                      className="snap-start shrink-0 w-[268px] sm:w-[392px] md:w-[430px] aspect-[16/11] rounded-[18px] sm:rounded-[24px] border border-black/[0.07] dark:border-white/15 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
-                    >
-                      <h2 className="text-center text-[0.76rem] sm:text-[0.98rem] font-semibold leading-[1.18] tracking-tight text-zinc-900 px-1 shrink-0 truncate">
-                        {poster.headlineTop} {poster.headlineBottom}
-                      </h2>
-                      <WebBrowserScreen poster={poster} hostname={hostname} />
-                    </motion.div>
-                  ) : (
+                if (isWebsiteOnly && project.webImages?.length) {
+                  return project.webImages.map((realWebShot, idx) => {
+                    const poster = project.posters[idx] ?? project.posters[0];
+                    return (
+                      <motion.div
+                        key={realWebShot}
+                        whileHover={{ y: -3 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="snap-start shrink-0 w-[290px] sm:w-[430px] md:w-[480px] aspect-[16/10.5] rounded-[16px] sm:rounded-[20px] border border-black/[0.08] dark:border-white/15 bg-white dark:bg-zinc-900 overflow-hidden flex flex-col shadow-[0_10px_24px_rgba(0,0,0,0.09)] sm:shadow-[0_14px_34px_rgba(0,0,0,0.12)]"
+                      >
+                        {/* macOS Browser Chrome Bar */}
+                        <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-zinc-100/95 border-b border-zinc-200/90 shrink-0">
+                          <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+                            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f57]" />
+                            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#febc2e]" />
+                            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#28c840]" />
+                          </div>
+                          <div className="flex-1 min-w-0 mx-auto max-w-[74%] rounded-md bg-white border border-zinc-200/80 px-2 py-0.5 flex items-center justify-center gap-1 text-[6.5px] sm:text-[8.5px] font-mono text-zinc-500">
+                            <Lock className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-emerald-500 shrink-0" />
+                            <span className="truncate">{hostname}</span>
+                          </div>
+                          <span className="w-6 shrink-0" aria-hidden="true" />
+                        </div>
+                        <div className="flex-1 min-h-0 overflow-hidden bg-zinc-50">
+                          <img
+                            src={realWebShot}
+                            alt={`${project.shortTitle} — ${poster?.headlineTop ?? ''} ${poster?.headlineBottom ?? ''}`.trim()}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-top block"
+                          />
+                        </div>
+                      </motion.div>
+                    );
+                  });
+                }
+
+                return project.posters.map((poster, idx) => {
+                  const realShot = project.posterImages?.[idx];
+                  if (isWebsiteOnly) {
+                    return (
+                      <motion.div
+                        key={poster.headlineTop + poster.headlineBottom}
+                        whileHover={{ y: -3 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        style={{ background: poster.gradientBottom }}
+                        className="snap-start shrink-0 w-[268px] sm:w-[392px] md:w-[430px] aspect-[16/11] rounded-[18px] sm:rounded-[24px] border border-black/[0.07] dark:border-white/15 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 flex flex-col text-zinc-900 shadow-[0_8px_22px_rgba(0,0,0,0.06)] sm:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
+                      >
+                        <h2 className="text-center text-[0.76rem] sm:text-[0.98rem] font-semibold leading-[1.18] tracking-tight text-zinc-900 px-1 shrink-0 truncate">
+                          {poster.headlineTop} {poster.headlineBottom}
+                        </h2>
+                        <WebBrowserScreen poster={poster} hostname={hostname} />
+                      </motion.div>
+                    );
+                  }
+
+                  if (realShot) {
+                    return (
+                      <motion.div
+                        key={realShot}
+                        whileHover={{ y: -3 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        style={{ backgroundColor: project.posterBg || project.accentFrom }}
+                        className="snap-start shrink-0 h-[296px] sm:h-[405px] md:h-[422px] lg:h-[438px] rounded-[18px] sm:rounded-[24px] border border-black/[0.08] dark:border-white/15 overflow-hidden shadow-[0_10px_24px_rgba(0,0,0,0.09)] sm:shadow-[0_14px_34px_rgba(0,0,0,0.12)]"
+                      >
+                        <img
+                          src={realShot}
+                          alt={`${project.shortTitle} — ${poster.headlineTop} ${poster.headlineBottom}`}
+                          loading="lazy"
+                          className="h-full w-auto object-cover object-center block"
+                        />
+                      </motion.div>
+                    );
+                  }
+
+                  return (
                     <motion.div
                       key={poster.headlineTop + poster.headlineBottom}
                       whileHover={{ y: -3 }}
@@ -858,53 +884,33 @@ export function ProjectDetails({
                         </div>
                       </div>
                     </motion.div>
-                  )
-                );
+                  );
+                });
               })()}
             </div>
           </div>
 
-          {/* Pagination Dots + Device Row (Mobile: centered dots only) */}
-          <div className="flex items-center justify-center sm:justify-between gap-3 pt-0.5 sm:pt-1 px-0.5 sm:px-9">
-            <div className="hidden sm:flex items-center gap-2 text-[0.78rem] text-[var(--ink-secondary)]">
-              <Smartphone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
-              <Tablet className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
-              <Monitor className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
-              <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink)]" />
-              <span className="font-medium text-[var(--ink)] ml-0.5 sm:ml-1">{project.platform}</span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {project.posters.map((p, idx) => (
-                <button
-                  key={p.screenTitle}
-                  type="button"
-                  onClick={() => jumpToSlide(idx)}
-                  aria-label={`View screen ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    activeSlide === idx
-                      ? 'w-4 sm:w-5 bg-[var(--ink)]'
-                      : 'w-1.5 bg-[var(--border)] hover:bg-[var(--ink-muted)]'
-                  }`}
-                />
-              ))}
-            </div>
+          {/* Centered pagination dots */}
+          <div className="flex items-center justify-center gap-1.5 pt-0.5 sm:pt-1">
+            {Array.from({ length: displayScreenCount }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => jumpToSlide(idx)}
+                aria-label={`View screen ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  activeSlide === idx
+                    ? 'w-4 sm:w-5 bg-[var(--ink)]'
+                    : 'w-1.5 bg-[var(--border)] hover:bg-[var(--ink-muted)]'
+                }`}
+              />
+            ))}
           </div>
         </section>
 
-        {/* Details & Cover Showcase Card (Mobile: clean About & bullet points without duplicate cover image) */}
-        <section className="rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-6 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          <div className="hidden sm:block lg:col-span-4">
-            <div className="rounded-lg sm:rounded-xl border border-[var(--border)] overflow-hidden p-1 sm:p-1.5 bg-[var(--bg)]">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full aspect-[16/10] sm:aspect-auto h-auto object-cover sm:object-contain rounded-md sm:rounded-lg"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
+        {/* Clean full-width About Project, Key Contributions & Technologies card */}
+        <section className="rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <div>
               <h3 className="font-mono text-[0.6rem] sm:text-[0.68rem] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[var(--ink-muted)] mb-1 sm:mb-1.5 inline-flex items-center gap-1.5">
                 <FolderKanban className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
